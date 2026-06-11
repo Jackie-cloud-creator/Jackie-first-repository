@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>离散数学复习笔记</title><style>
+:root{ --h1:#0B3D5C; --h2:#10618C; --h3:#1C7293; --accent:#B85042; --side:286px; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",-apple-system,"Segoe UI",sans-serif;
+     color:#1f2933;line-height:1.75;margin:0;background:#fbfcfd;font-size:16px;-webkit-font-smoothing:antialiased}
+/* ---- 左侧索引栏 ---- */
+.sidebar{position:fixed;top:0;left:0;width:var(--side);height:100vh;overflow-y:auto;
+     background:linear-gradient(180deg,#0B3D5C,#10324a);color:#cfe0ec;padding:0 0 50px;z-index:20}
+.sidebar .brand{position:sticky;top:0;background:#0B3D5C;padding:20px 22px 14px;
+     border-bottom:1px solid rgba(255,255,255,.13);box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.sidebar .brand .b1{font-size:21px;font-weight:800;color:#fff;letter-spacing:3px}
+.sidebar .brand .b2{font-size:11.5px;color:#8fb2cb;margin-top:5px;letter-spacing:.5px}
+.sidebar nav{padding-top:8px}
+.sidebar nav a{display:block;text-decoration:none;color:#bcd2e2;border-left:3px solid transparent;
+     padding:5px 20px;line-height:1.45;transition:background .12s,color .12s}
+.sidebar nav a.h1lnk{font-weight:700;color:#fff;font-size:14px;margin-top:11px;
+     padding-top:7px;border-top:1px solid rgba(255,255,255,.07)}
+.sidebar nav a.h2lnk{font-size:12.5px;color:#9fbdd2;padding-left:34px}
+.sidebar nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.sidebar nav a.active{background:rgba(184,80,66,.28);border-left-color:var(--accent);color:#fff}
+.sidebar::-webkit-scrollbar{width:8px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:4px}
+/* ---- 右侧正文 ---- */
+.content{margin-left:var(--side);max-width:940px;padding:30px 60px 90px}
+.cover{text-align:center;padding:40px 0 34px;border-bottom:3px solid var(--accent);margin-bottom:8px}
+.cover .t1{font-family:"STKaiti","Kaiti SC","KaiTi","STSong","Songti SC","Hiragino Mincho ProN",serif;font-size:64px;font-weight:700;letter-spacing:10px;color:var(--h1);background:linear-gradient(115deg,#0B3D5C 0%,#1C7293 52%,#B85042 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px;padding-bottom:4px}
+.cover .t2{font-family:"STKaiti","Kaiti SC","KaiTi","Songti SC",serif;font-size:26px;font-weight:700;color:var(--h2);margin-top:8px;letter-spacing:8px}
+.cover .sub{color:#667;margin-top:16px;font-style:italic}
+.cover .tag2{color:var(--accent);font-weight:700;margin-top:14px}
+h1{font-size:26px;color:#fff;background:linear-gradient(100deg,var(--h1),var(--h2));padding:11px 18px;
+   border-radius:8px;margin:42px 0 18px;scroll-margin-top:14px;box-shadow:0 2px 10px rgba(16,97,140,.18)}
+h2{font-size:21px;color:var(--h2);margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid #d8e6f0;scroll-margin-top:14px}
+h3{font-size:17px;color:var(--h3);margin:22px 0 10px}
+h3::before{content:"▶ ";color:var(--h3);font-size:13px}
+p{margin:9px 0}
+b{color:#16384d}
+.accent{color:var(--accent)}
+code{background:#eef3f7;padding:1px 6px;border-radius:4px;font-family:"SF Mono",Consolas,Menlo,monospace;font-size:.9em}
+sup,sub{font-size:.72em;line-height:0}
+ul,ol{margin:8px 0 12px;padding-left:26px}
+li{margin:5px 0}
+.def{background:#eaf3f8;border-left:5px solid var(--h2);padding:10px 14px;border-radius:0 7px 7px 0;margin:12px 0}
+.defbody{margin-top:5px}
+.thm{background:#eaf3f8;border-left:5px solid var(--h3);padding:10px 14px;border-radius:0 7px 7px 0;margin:12px 0}
+.ex{background:#fbf3ec;border-left:5px solid var(--accent);padding:10px 14px;border-radius:0 7px 7px 0;margin:14px 0 4px}
+.note{background:#fff8e1;border-left:5px solid #e0a92e;padding:9px 14px;border-radius:0 7px 7px 0;margin:12px 0;font-size:.96em}
+.sol{margin:4px 0 12px;padding-left:2px}
+.tag{display:inline-block;background:var(--h2);color:#fff;font-size:12px;font-weight:700;padding:1px 9px;border-radius:11px;margin-right:6px;vertical-align:1px}
+.tag-t{background:var(--h3)} .tag-e{background:var(--accent)}
+pre.formula{background:#f0f4f8;border:1px solid #dce6ee;border-radius:7px;padding:12px 16px;margin:12px 0;overflow-x:auto;line-height:1.85;font-family:"SF Mono",Consolas,Menlo,"DejaVu Sans Mono",monospace;font-size:14.5px;color:#1a2733;white-space:pre-wrap;word-break:break-word}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-radius:7px;overflow:hidden}
+th{background:var(--h2);color:#fff;text-align:left;padding:8px 12px;font-weight:600}
+td{padding:7px 12px;border-bottom:1px solid #e6edf2;vertical-align:top}
+tbody tr:nth-child(even){background:#f2f6f9}
+tbody tr:last-child td{border-bottom:none}
+.end{text-align:center;color:var(--h2);font-style:italic;margin:40px 0 0;padding-top:18px;border-top:2px solid var(--accent)}
+/* ---- 窄屏 ---- */
+@media(max-width:900px){
+ .sidebar{position:static;width:auto;height:auto;max-height:230px;padding-bottom:10px}
+ .sidebar .brand{position:static;box-shadow:none}
+ .sidebar nav a.h2lnk{display:inline-block}
+ .content{margin-left:0;padding:22px 18px 60px;max-width:100%}
+}
+/* ---- 打印：隐藏侧栏 ---- */
+@media print{
+ .sidebar{display:none}
+ .content{margin-left:0;max-width:100%;padding:0}
+ body{background:#fff}
+ h1{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .def,.thm,.ex,.note,pre.formula,th,tbody tr:nth-child(even){-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ h1,h2,h3{break-after:avoid} .def,.thm,.ex,pre.formula,table,svg{break-inside:avoid}
+}
+</style></head>
+<body>
+<aside class="sidebar"><div class="brand"><div class="b1">离散数学</div><div class="b2">期末复习笔记 · Lecture 1–24</div></div><nav><a class="h2lnk" href="#s1">目录</a>
+<a class="h1lnk" href="#c1">第 0 章　课程整体框架</a>
+<a class="h1lnk" href="#c2">第 1 章　逻辑与证明</a>
+<a class="h2lnk" href="#s2">1.1　命题逻辑</a>
+<a class="h2lnk" href="#s3">1.2　谓词逻辑与量词</a>
+<a class="h2lnk" href="#s4">1.3　范式（Normal Forms）</a>
+<a class="h2lnk" href="#s5">1.3*　重要逻辑等价式与证明方法</a>
+<a class="h2lnk" href="#s6">1.4　分配律详解（求 CNF / DNF 的核心工具）</a>
+<a class="h2lnk" href="#s7">1.5　分配律专项练习（带详解）</a>
+<a class="h1lnk" href="#c3">第 2 章　集合、函数、序列、基数、矩阵</a>
+<a class="h2lnk" href="#s8">2.1　集合的语言</a>
+<a class="h2lnk" href="#s9">2.2　集合运算与恒等式</a>
+<a class="h2lnk" href="#s10">2.3　函数</a>
+<a class="h2lnk" href="#s11">2.4　序列与求和（补全：原笔记缺此节）</a>
+<a class="h2lnk" href="#s12">2.5　集合的基数（难点）</a>
+<a class="h1lnk" href="#c4">第 3 章　算法</a>
+<a class="h2lnk" href="#s13">3.1　算法与贪心法</a>
+<a class="h2lnk" href="#s14">3.1*　基本算法（查找与排序）</a>
+<a class="h2lnk" href="#s15">3.2–3.3　复杂度与 P / NP</a>
+<a class="h1lnk" href="#c5">第 4 章　数论与密码学（重点扩充）</a>
+<a class="h2lnk" href="#s16">4.1　整除与模算术</a>
+<a class="h2lnk" href="#s17">4.2　整数表示与算法</a>
+<a class="h2lnk" href="#s18">4.2*　二进制模幂运算（大整数求模，重点）</a>
+<a class="h2lnk" href="#s19">4.3　素数与最大公约数</a>
+<a class="h2lnk" href="#s20">4.4　解同余方程</a>
+<a class="h2lnk" href="#s21">4.4*　费马小定理与伪素数</a>
+<a class="h2lnk" href="#s22">4.6　密码学（RSA 概要）</a>
+<a class="h1lnk" href="#c6">第 5 章　归纳与递归</a>
+<a class="h2lnk" href="#s23">5.1　数学归纳法</a>
+<a class="h2lnk" href="#s24">5.2　强归纳与良序性</a>
+<a class="h2lnk" href="#s25">5.3　递归定义与结构归纳</a>
+<a class="h2lnk" href="#s26">5.4　递归算法</a>
+<a class="h1lnk" href="#c7">第 6 章　计数</a>
+<a class="h2lnk" href="#s27">6.1　计数基础</a>
+<a class="h2lnk" href="#s28">6.2　鸽巢原理</a>
+<a class="h2lnk" href="#s29">6.3　排列与组合</a>
+<a class="h2lnk" href="#s30">6.4　二项式系数</a>
+<a class="h2lnk" href="#s31">6.5　广义排列与组合（核心，题型最多）</a>
+<a class="h1lnk" href="#c8">第 8 章　高级计数技术</a>
+<a class="h2lnk" href="#s32">8.2　求解线性递推关系</a>
+<a class="h2lnk" href="#s33">8.3　分治算法与主定理</a>
+<a class="h2lnk" href="#s34">8.4　生成函数</a>
+<a class="h2lnk" href="#s35">8.5–8.6　容斥原理与应用</a>
+<a class="h1lnk" href="#c9">第 9 章　关系</a>
+<a class="h2lnk" href="#s36">9.1　关系及其性质</a>
+<a class="h2lnk" href="#s37">9.3　关系的表示与运算</a>
+<a class="h2lnk" href="#s38">9.4　闭包与 Warshall 算法</a>
+<a class="h2lnk" href="#s39">9.5　等价关系</a>
+<a class="h2lnk" href="#s40">9.6　偏序</a>
+<a class="h1lnk" href="#c10">第 10 章　图</a>
+<a class="h2lnk" href="#s41">10.1–10.2　图模型、术语与特殊图</a>
+<a class="h2lnk" href="#s42">10.3　表示与同构</a>
+<a class="h2lnk" href="#s43">10.4　连通性（详解）</a>
+<a class="h2lnk" href="#s44">10.5　欧拉与哈密顿路径</a>
+<a class="h2lnk" href="#s45">10.6　最短路：Dijkstra 算法</a>
+<a class="h2lnk" href="#s46">10.7　平面图</a>
+<a class="h2lnk" href="#s47">10.8　图着色</a>
+<a class="h1lnk" href="#c11">第 11 章　树</a>
+<a class="h2lnk" href="#s48">11.1　树的概念与性质</a>
+<a class="h2lnk" href="#s49">11.2　前缀码与 Huffman 编码</a>
+<a class="h2lnk" href="#s50">11.3　树的遍历</a>
+<a class="h2lnk" href="#s51">11.4　生成树</a>
+<a class="h2lnk" href="#s52">11.5　最小生成树 MST</a>
+<a class="h1lnk" href="#c12">附：重点与易错点速查</a>
+<a class="h1lnk" href="#gloss">附：中英术语对照表 (Glossary)</a></nav></aside><main class="content"><div class="cover">
+  <div class="t1">离 散 数 学</div>
+  <div class="t2">期 末 复 习 笔 记</div>
+  <div class="sub">Discrete Mathematics and Its Applications · Rosen</div>
+  <div class="sub" style="margin-top:6px">覆盖第 1–11 章 · 据课程全部讲义（Lecture 1–24）补全</div>
+  <div class="tag2">含定义 · 定理 · 公式 · 讲义重点例题与完整解答</div>
+</div>
+
+<h1 id="c1">第 0 章　课程整体框架</h1>
+<p>离散数学研究离散（非连续）的数学结构。全书分两条主线：</p>
+<h3>基础部分（第 1–5 章）</h3>
+<ul>
+<li><b>逻辑与证明</b>：从公理出发进行推理（第 1 章）。</li>
+<li><b>基本结构与算法</b>：集合、函数、序列、矩阵（第 2 章）；算法及复杂度（第 3 章）。</li>
+<li><b>数论与密码学</b>：整除、同余、素数、GCD、模幂、RSA（第 4 章）。</li>
+<li><b>归纳与递归</b>：数学归纳法、强归纳、递归定义与算法（第 5 章）。</li>
+</ul>
+<h3>离散结构（第 6–11 章，不含第 7 章）</h3>
+<ul>
+<li><b>计数</b>：基本计数、鸽巢、排列组合、二项式系数（第 6 章）；递推、生成函数、容斥（第 8 章）。</li>
+<li><b>关系</b>：性质、表示、闭包、等价关系、偏序（第 9 章）。</li>
+<li><b>图</b>：图模型、连通性、欧拉/哈密顿、最短路、平面图、着色（第 10 章）。</li>
+<li><b>树</b>：树的性质、Huffman、遍历、生成树与最小生成树（第 11 章）。</li>
+</ul>
+<div class="note"><b>注　</b>本笔记已根据课程全部讲义（Lecture 1–24）补全，重点例题均来自讲义原题并给出完整解答。</div>
+<h1 id="c2">第 1 章　逻辑与证明</h1>
+<h2 id="s2">1.1　命题逻辑</h2>
+<p><b>命题</b>是有确定真假值的陈述句。基本联结词：</p>
+<table><thead><tr>
+<th>联结词</th>
+<th>符号</th>
+<th>读法</th>
+<th>为真的条件</th>
+</tr></thead><tbody>
+<tr>
+<td>否定</td>
+<td>¬p</td>
+<td>非 p</td>
+<td>p 为假</td>
+</tr>
+<tr>
+<td>合取</td>
+<td>p ∧ q</td>
+<td>p 且 q</td>
+<td>p、q 都真</td>
+</tr>
+<tr>
+<td>析取</td>
+<td>p ∨ q</td>
+<td>p 或 q</td>
+<td>至少一个真</td>
+</tr>
+<tr>
+<td>蕴含</td>
+<td>p → q</td>
+<td>若 p 则 q</td>
+<td>仅当 p 真 q 假时为假</td>
+</tr>
+<tr>
+<td>双条件</td>
+<td>p ↔ q</td>
+<td>p 当且仅当 q</td>
+<td>p、q 真值相同</td>
+</tr>
+</tbody></table>
+<div class="note"><b>注　</b>蕴含等价式常考：p → q ≡ ¬p ∨ q；逆否命题 ¬q → ¬p 与原命题等价；逆命题 q→p、否命题 ¬p→¬q 彼此等价。</div>
+<h3>异或 XOR（⊕）与 Peirce 箭头（NOR ↓）</h3>
+<div class="def"><span class="tag">定义</span> p ⊕ q 表示"p 或 q，但不同时成立"——p、q 恰好一个为真时整体为真。
+</div>
+<p>p NOR q（p ↓ q）仅当 p、q 都为假时为真，是功能完备的单一联结词：¬p ≡ p↓p，p∨q ≡ (p↓q)↓(p↓q)。</p>
+<h2 id="s3">1.2　谓词逻辑与量词</h2>
+<table><thead><tr>
+<th>命题</th>
+<th>何时为真</th>
+<th>何时为假</th>
+</tr></thead><tbody>
+<tr>
+<td>∀x P(x)</td>
+<td>对每个 x，P(x) 都真</td>
+<td>存在 x 使 P(x) 假</td>
+</tr>
+<tr>
+<td>∃x P(x)</td>
+<td>存在 x 使 P(x) 真</td>
+<td>对每个 x，P(x) 都假</td>
+</tr>
+</tbody></table>
+<p><b>唯一性量词：</b>∃!x P(x) 表示"存在唯一的 x 使 P(x) 为真"。</p>
+<h3>英语 → 逻辑表达式（套路）</h3>
+<pre class="formula">All  S are O   :  ∀x ( S(x) → O(x) )<br>No   S are O   :  ∀x ( S(x) → ¬O(x) )<br>Some S are O   :  ∃x ( S(x) ∧ O(x) )<br>Some S not  O  :  ∃x ( S(x) ∧ ¬O(x) )</pre>
+<div class="note"><b>注　</b>🔑 全称 ∀ 配蕴含 →（"所有/没有"）；存在 ∃ 配合取 ∧（"有些"）。这是最易错的对应关系。</div>
+<h3>嵌套量词的否定（把 ¬ 往里推、∀↔∃ 互换）</h3>
+<pre class="formula">¬∀x P(x) ≡ ∃x ¬P(x)<br>¬∃x P(x) ≡ ∀x ¬P(x)<br>¬∀x∃y P(x,y) ≡ ∃x∀y ¬P(x,y)</pre>
+<h3>推理规则（Rules of Inference）</h3>
+<table><thead><tr>
+<th>名称</th>
+<th>形式</th>
+</tr></thead><tbody>
+<tr>
+<td>假言推理 Modus Ponens</td>
+<td>p, p→q ⊢ q</td>
+</tr>
+<tr>
+<td>拒取式 Modus Tollens</td>
+<td>¬q, p→q ⊢ ¬p</td>
+</tr>
+<tr>
+<td>假言三段论</td>
+<td>p→q, q→r ⊢ p→r</td>
+</tr>
+<tr>
+<td>析取三段论</td>
+<td>p∨q, ¬p ⊢ q</td>
+</tr>
+<tr>
+<td>全称实例化</td>
+<td>∀x P(x) ⊢ P(c)</td>
+</tr>
+<tr>
+<td>存在概括</td>
+<td>P(c) ⊢ ∃x P(x)</td>
+</tr>
+</tbody></table>
+<h3>嵌套量词与"顺序"陷阱</h3><p>量词顺序<b>不能随意交换</b>：∀x∃y 与 ∃y∀x 含义不同。设 L(x,y)="x 爱 y"：</p><pre class="formula">∀x ∃y L(x,y) : 每个人都有(各自)爱的人      (y 依赖 x)
+∃y ∀x L(x,y) : 存在某个人被所有人爱       (同一个 y)  ← 更强</pre><p><b>量词否定（量词版 De Morgan）：</b>把 ¬ 往里推、∀↔∃ 互换。</p><pre class="formula">¬∀x P(x) ≡ ∃x ¬P(x)
+¬∃x P(x) ≡ ∀x ¬P(x)
+¬∀x∃y P(x,y) ≡ ∃x∀y ¬P(x,y)</pre><div class="ex"><span class="tag tag-e">例题</span> 设 P(x)="学生 x 学过微积分"。写出 ∀x P(x) 的否定及其含义。</div><p class="sol"><b>解：</b>¬∀x P(x) ≡ ∃x ¬P(x)，含义："并非所有学生都学过微积分"="存在一个学生没学过微积分"。注意否定不是"所有学生都没学过"。</p>
+<h2 id="s4">1.3　范式（Normal Forms）</h2>
+<div class="def"><span class="tag">定义</span> 合取范式 CNF：若干"析取子句"的合取（∧ 连接）；析取范式 DNF：若干"合取项"的析取（∨ 连接）。
+</div>
+<div class="ex"><span class="tag tag-e">例题（讲义原题）</span> 将 ¬((p ∨ ¬q) ∧ ¬r) 化为合取范式 CNF。</div>
+<p class="sol"><b>解：</b>反复用 De Morgan 把 ¬ 推到最里，再用分配律得到 CNF：</p>
+<pre class="formula">¬((p ∨ ¬q) ∧ ¬r)<br>≡ ¬(p ∨ ¬q) ∨ ¬¬r        (De Morgan)<br>≡ ¬(p ∨ ¬q) ∨ r          (双重否定)<br>≡ (¬p ∧ ¬¬q) ∨ r         (De Morgan)<br>≡ (¬p ∧ q) ∨ r           (双重否定)<br>≡ (¬p ∨ r) ∧ (q ∨ r)     (分配律 ∨对∧) ← CNF</pre><div class="note"><b>注　</b>这一步分配律才是"求 CNF 的正用法"：把 (¬p∧q)∨r 这种"(合取项)∨文字"用 ②（∨对∧）展开成两个析取子句的合取。若改求 DNF，则保留 (¬p∧q)∨r 本身——它已是 DNF。<b>对照：</b>若一个式子已化到 (A∨B)∧C 的形状（C 为单文字），那它已经是 CNF，不必再分配。</div>
+<p><b>前束范式（Prenex）：</b>把所有量词集中提到公式最前端，形如 Q<sub>1</sub> x<sub>1</sub> … Q<sub>n</sub> x<sub>n</sub> M（M 不含量词）。</p>
+<h2 id="s5">1.3*　重要逻辑等价式与证明方法</h2><div class="def"><span class="tag">定义</span> 永真式 / 矛盾式 / 可满足<div class="defbody">恒为真的复合命题叫<b>永真式（重言式 tautology）</b>；恒为假的叫<b>矛盾式（contradiction）</b>；至少有一组赋值为真的叫<b>可满足（satisfiable）</b>。p ≡ q ⟺ p ↔ q 是永真式。</div></div><table><thead><tr><th>等价式</th><th>名称</th></tr></thead><tbody><tr><td>p∧T ≡ p，　p∨F ≡ p</td><td>恒等律 Identity</td></tr><tr><td>p∨T ≡ T，　p∧F ≡ F</td><td>支配律 Domination</td></tr><tr><td>p∨p ≡ p，　p∧p ≡ p</td><td>幂等律 Idempotent</td></tr><tr><td>¬(¬p) ≡ p</td><td>双重否定 Double negation</td></tr><tr><td>p∨q ≡ q∨p，　p∧q ≡ q∧p</td><td>交换律 Commutative</td></tr><tr><td>¬(p∧q) ≡ ¬p∨¬q，　¬(p∨q) ≡ ¬p∧¬q</td><td>De Morgan</td></tr><tr><td>p∨(p∧q) ≡ p，　p∧(p∨q) ≡ p</td><td>吸收律 Absorption</td></tr><tr><td>p∨¬p ≡ T，　p∧¬p ≡ F</td><td>否定律 Negation（排中/矛盾）</td></tr><tr><td>p→q ≡ ¬p∨q，　p→q ≡ ¬q→¬p</td><td>蕴含的等价式</td></tr><tr><td>p↔q ≡ (p→q)∧(q→p)</td><td>双条件的等价式</td></tr></tbody></table><h3>三大证明方法</h3><table><thead><tr><th>方法</th><th>要证 p→q 时怎么做</th></tr></thead><tbody><tr><td>直接证明 Direct</td><td>假设 p 真，经推理得出 q 真</td></tr><tr><td>逆否证明 Contrapositive</td><td>转证等价的 ¬q→¬p（假设 q 假，推出 p 假）</td></tr><tr><td>反证法 Contradiction</td><td>假设 p∧¬q 真，推出矛盾（如 r∧¬r）</td></tr></tbody></table><div class="ex"><span class="tag tag-e">例题</span> 证明"若 n² 是偶数，则 n 是偶数"。</div><p class="sol"><b>解（逆否法最简）：</b>转证"若 n 是奇数，则 n² 是奇数"。设 n=2k+1，则 n²=4k²+4k+1=2(2k²+2k)+1 为奇数 ✓。故原命题成立。</p>
+<h2 id="s6">1.4　分配律详解（求 CNF / DNF 的核心工具）</h2>
+<p>分配律在<b>命题逻辑</b>、<b>集合</b>、<b>布尔代数</b>里形式一致，有<b>两条</b>互为对偶，别只记一条：</p>
+<table><thead><tr>
+<th>编号</th>
+<th>命题逻辑</th>
+<th>集合（∧↔∩, ∨↔∪）</th>
+<th>类比</th>
+</tr></thead><tbody>
+<tr>
+<td>① ∧ 对 ∨</td>
+<td>p ∧ (q ∨ r) ≡ (p∧q) ∨ (p∧r)</td>
+<td>A ∩ (B∪C) = (A∩B)∪(A∩C)</td>
+<td>像 a·(b+c)=ab+ac</td>
+</tr>
+<tr>
+<td>② ∨ 对 ∧</td>
+<td>p ∨ (q ∧ r) ≡ (p∨q) ∧ (p∨r)</td>
+<td>A ∪ (B∩C) = (A∪B)∩(A∪C)</td>
+<td><b class="accent">算术里不成立！</b></td>
+</tr>
+</tbody></table>
+<div class="note"><b>注　</b>第②条在普通算术里是错的（2+3·4 ≠ (2+3)(2+4)），但在逻辑/集合里成立——最易错、最常考。</div>
+<h3>真值表验证第②条　p ∨ (q ∧ r) ≡ (p∨q) ∧ (p∨r)</h3>
+<table><thead><tr>
+<th>p</th>
+<th>q</th>
+<th>r</th>
+<th>q∧r</th>
+<th>p∨(q∧r)</th>
+<th>p∨q</th>
+<th>p∨r</th>
+<th>(p∨q)∧(p∨r)</th>
+</tr></thead><tbody>
+<tr>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td><b>T</b></td>
+<td>T</td>
+<td>T</td>
+<td><b>T</b></td>
+</tr>
+<tr>
+<td>T</td>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+<td><b>T</b></td>
+<td>T</td>
+<td>T</td>
+<td><b>T</b></td>
+</tr>
+<tr>
+<td>T</td>
+<td>F</td>
+<td>T</td>
+<td>F</td>
+<td><b>T</b></td>
+<td>T</td>
+<td>T</td>
+<td><b>T</b></td>
+</tr>
+<tr>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+<td>F</td>
+<td><b>T</b></td>
+<td>T</td>
+<td>T</td>
+<td><b>T</b></td>
+</tr>
+<tr>
+<td>F</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td><b>T</b></td>
+<td>T</td>
+<td>T</td>
+<td><b>T</b></td>
+</tr>
+<tr>
+<td>F</td>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+<td><b>F</b></td>
+<td>T</td>
+<td>F</td>
+<td><b>F</b></td>
+</tr>
+<tr>
+<td>F</td>
+<td>F</td>
+<td>T</td>
+<td>F</td>
+<td><b>F</b></td>
+<td>F</td>
+<td>T</td>
+<td><b>F</b></td>
+</tr>
+<tr>
+<td>F</td>
+<td>F</td>
+<td>F</td>
+<td>F</td>
+<td><b>F</b></td>
+<td>F</td>
+<td>F</td>
+<td><b>F</b></td>
+</tr>
+</tbody></table>
+<p>第 5 列与第 8 列完全相同 → 两式逻辑等价 ✓。分配律<b>双向可用</b>：左→右展开、右→左提取公因子。</p>
+<h3>求 CNF 还是 DNF？</h3>
+<table><thead><tr>
+<th>目标</th>
+<th>形状</th>
+<th>用哪条</th>
+<th>口诀</th>
+</tr></thead><tbody>
+<tr>
+<td><b>CNF</b> 合取范式</td>
+<td>(∨)∧(∨)∧…</td>
+<td>② ∨对∧</td>
+<td>把 ∨ 往里推</td>
+</tr>
+<tr>
+<td><b>DNF</b> 析取范式</td>
+<td>(∧)∨(∧)∨…</td>
+<td>① ∧对∨</td>
+<td>把 ∧ 往里推</td>
+</tr>
+</tbody></table>
+<h2 id="s7">1.5　分配律专项练习（带详解）</h2>
+<div class="ex"><span class="tag tag-e">例题</span> A. 展开 (p ∨ q) ∧ (r ∨ s)。</div>
+<p class="sol"><b>解：</b>两两相乘（类似 (a+b)(c+d)）：</p>
+<pre class="formula">(p∨q)∧(r∨s) = (p∧r) ∨ (q∧r) ∨ (p∧s) ∨ (q∧s)   ← DNF</pre>
+<div class="ex"><span class="tag tag-e">例题</span> B. 化简 (p∨q) ∧ (p∨¬q)。</div>
+<p class="sol"><b>解：</b>反向用②提取 p：(p∨q)∧(p∨¬q) = p ∨ (q∧¬q) = p ∨ F = p。</p>
+<div class="ex"><span class="tag tag-e">例题</span> C. 把 (p ∧ q) ∨ (¬p ∧ r) 化为 CNF。</div>
+<p class="sol"><b>解：</b>反复用②把外层 ∨ 乘进去：</p>
+<pre class="formula">(p∧q) ∨ (¬p∧r)<br>= [(p∧q)∨¬p] ∧ [(p∧q)∨r]<br>= (p∨¬p)∧(q∨¬p) ∧ (p∨r)∧(q∨r)<br>= (¬p∨q) ∧ (p∨r) ∧ (q∨r)        ← CNF</pre>
+<div class="ex"><span class="tag tag-e">例题</span> D. 把 (p ∨ q) ∧ (¬p ∨ r) 化为 DNF。</div>
+<p class="sol"><b>解：</b>用①把 ∧ 乘开：(p∧¬p)∨(p∧r)∨(q∧¬p)∨(q∧r) = (p∧r) ∨ (¬p∧q) ∨ (q∧r)。</p>
+<div class="note"><b>注　</b>检验范式正确性最稳的办法：对原式与结果各列真值表逐行对比。</div>
+<h1 id="c3">第 2 章　集合、函数、序列、基数、矩阵</h1>
+<h2 id="s8">2.1　集合的语言</h2>
+<div class="def"><span class="tag">定义</span> 基数 |S|
+<div class="defbody">若集合 S 恰有 n 个不同元素，则 S 是有限集，n 称为 S 的基数。</div>
+</div>
+<div class="def"><span class="tag">定义</span> 幂集 P(S)
+<div class="defbody">S 的所有子集构成的集合。若 |S| = n，则 |P(S)| = 2<sup>n</sup>。</div>
+</div>
+<div class="def"><span class="tag">定义</span> 笛卡尔积
+</div>
+<pre class="formula">A<sub>1</sub> × … × A<sub>n</sub> = { (a<sub>1</sub>,…,a<sub>n</sub>) | a<sub>i</sub> ∈ A<sub>i</sub> }   ,   |A×B| = |A|·|B|</pre>
+<h2 id="s9">2.2　集合运算与恒等式</h2>
+<table><thead><tr>
+<th>名称</th>
+<th>恒等式</th>
+</tr></thead><tbody>
+<tr>
+<td>幂等律</td>
+<td>A∪A = A，　A∩A = A</td>
+</tr>
+<tr>
+<td>交换律</td>
+<td>A∪B = B∪A，　A∩B = B∩A</td>
+</tr>
+<tr>
+<td>结合律</td>
+<td>A∪(B∪C) = (A∪B)∪C</td>
+</tr>
+<tr>
+<td>分配律</td>
+<td>A∪(B∩C) = (A∪B)∩(A∪C)</td>
+</tr>
+<tr>
+<td>De Morgan</td>
+<td>¬(A∪B) = Ā∩B̄，　¬(A∩B) = Ā∪B̄</td>
+</tr>
+<tr>
+<td>吸收律</td>
+<td>A∪(A∩B) = A，　A∩(A∪B) = A</td>
+</tr>
+</tbody></table>
+<div class="ex"><span class="tag tag-e">例题</span> 若 (A−B) ∪ (B−A) = A ∪ B，证明 A ∩ B = ∅。</div>
+<p class="sol"><b>解：</b>反证：设 x ∈ A∩B，则 x 既不在 A−B 也不在 B−A，即 x ∉ (A−B)∪(B−A)；但 x ∈ A∪B，由条件矛盾。故 A∩B = ∅。</p>
+<h3>用位串表示集合（高效集合运算）</h3><p>设全集 U 有 n 个元素并固定排序，子集 A 可用长度 n 的<b>位串</b>表示：第 i 位为 1 ⟺ 第 i 个元素 ∈ A。则集合运算变成按位逻辑运算：</p><pre class="formula">A ∪ B  →  按位 OR  (∨)
+A ∩ B  →  按位 AND (∧)
+Ā      →  按位 NOT (取反)</pre><div class="ex"><span class="tag tag-e">例题</span> U={1,…,8}，A={1,3,5,7}→10101010，B={1,2,3,4}→11110000，求 A∪B、A∩B。</div><p class="sol"><b>解：</b>A∪B = 10101010 ∨ 11110000 = 11111010 = {1,2,3,4,5,7}；A∩B = 10101010 ∧ 11110000 = 10100000 = {1,3}。</p><h3>证明集合恒等式的四种方法</h3><ol><li><b>互相包含</b>：证 A⊆B 且 B⊆A；</li><li><b>逻辑等价</b>：把 x∈· 翻成命题，用逻辑等价式推（集合恒等式↔逻辑等价式一一对应）；</li><li><b>成员表（membership table）</b>：类似真值表，每元素对各集合的"属于/不属于"列 0/1 逐行核对；</li><li><b>用已知恒等式代入</b>。</li></ol><div class="ex"><span class="tag tag-e">例题</span> 用逻辑等价证明 De Morgan：¬(A∪B) = Ā ∩ B̄。</div><p class="sol"><b>解：</b>x∈¬(A∪B) ⟺ ¬(x∈A∪B) ⟺ ¬(x∈A ∨ x∈B) ⟺ ¬(x∈A) ∧ ¬(x∈B)（命题 De Morgan）⟺ x∈Ā ∧ x∈B̄ ⟺ x∈Ā∩B̄。两边成员相同，故相等。</p>
+<h2 id="s10">2.3　函数</h2>
+<p>函数 f: A → B 把 A 中每个元素映到 B 中唯一元素。</p>
+<ul>
+<li><b>单射</b>（injection，一对一）：x<sub>1</sub>≠x<sub>2</sub> ⟹ f(x<sub>1</sub>)≠f(x<sub>2</sub>)。</li>
+<li><b>满射</b>（surjection，映上）：陪域中每个元素都有原像。</li>
+<li><b>双射</b>（bijection，一一对应）：既单又满；此时反函数 f<sup>-1</sup> 存在。</li>
+</ul>
+<pre class="formula">(f ∘ g)(a) = f(g(a)) ;  ⌊x⌋ 向下取整 ;  ⌈x⌉ 向上取整</pre>
+<div class="ex"><span class="tag tag-e">例题</span> 从 m 元集合到 n 元集合共有多少个函数？多少个单射？（讲义 6.1 例4）</div>
+<p class="sol"><b>解：</b>每个元素独立选像：</p>
+<pre class="formula">函数总数      : n<sup>m</sup><br>单射数 (m≤n)  : n(n−1)(n−2)…(n−m+1) = P(n,m)<br>单射数 (m&gt;n)  : 0</pre>
+<h2 id="s11">2.4　序列与求和（补全：原笔记缺此节）</h2>
+<div class="def"><span class="tag">定义</span> 序列 (sequence)
+<div class="defbody">从整数集的一个子集（通常是 ℕ 或 ℤ⁺）到集合 S 的函数，第 n 项记 a<sub>n</sub>，整个序列记 {a<sub>n</sub>}。</div>
+</div>
+<h3>两类最重要的序列</h3>
+<table><thead><tr>
+<th>类型</th>
+<th>通项</th>
+<th>例</th>
+</tr></thead><tbody>
+<tr>
+<td>等差数列 (arithmetic)</td>
+<td>a<sub>n</sub> = a + nd（首项 a，公差 d）</td>
+<td>3,5,7,9,…  (a=3,d=2)</td>
+</tr>
+<tr>
+<td>等比数列 (geometric)</td>
+<td>a<sub>n</sub> = a·r<sup>n</sup>（首项 a，公比 r）</td>
+<td>2,6,18,54,… (a=2,r=3)</td>
+</tr>
+</tbody></table>
+<h3>常用求和闭式（必背）</h3>
+<pre class="formula">Σ<sub>k=1</sub><sup>n</sup> k        = n(n+1)/2<br>Σ<sub>k=1</sub><sup>n</sup> k²       = n(n+1)(2n+1)/6<br>Σ<sub>k=1</sub><sup>n</sup> k³       = [n(n+1)/2]²<br>等比求和 Σ<sub>k=0</sub><sup>n</sup> ar<sup>k</sup> = a(r<sup>n+1</sup>−1)/(r−1)   (r≠1)<br>无穷等比 Σ<sub>k=0</sub><sup>∞</sup> ar<sup>k</sup> = a/(1−r)              (|r|&lt;1)</pre>
+<div class="ex"><span class="tag tag-e">例题</span> 求 1 + 2 + 4 + … + 2<sup>10</sup>。</div>
+<p class="sol"><b>解：</b>等比 a=1, r=2, 末项 2<sup>10</sup>：S = (2<sup>11</sup>−1)/(2−1) = 2048 − 1 = 2047。</p>
+<h3>递推关系（recurrence relation）</h3>
+<p>用前面的项定义后面的项，如斐波那契 f<sub>n</sub> = f<sub>n−1</sub> + f<sub>n−2</sub>。第 8 章专门讲求解方法。</p>
+<h2 id="s12">2.5　集合的基数（难点）</h2>
+<div class="def"><span class="tag">定义</span> 可数集
+<div class="defbody">有限集，或与 ℤ⁺ 等势（存在双射）的集合；否则称不可数 uncountable。无限可数集基数记 ℵ<sub>0</sub>。</div>
+</div>
+<ul>
+<li><b>ℵ<sub>0</sub></b>：ℤ⁺、ℤ、ℚ（有理数）都是可数无限。</li>
+<li><b>ℵ<sub>1</sub></b>：实数集（连续统）的基数——一条线段上全部点的数目。</li>
+<li><b class="accent">对角线论证法</b>：Cantor 证明实数不可数，ℵ<sub>1</sub> 无法与 ℵ<sub>0</sub> 一一对应。</li>
+</ul>
+<div class="note"><b>注　</b>线段、平面、立方体、n 维空间中的点都能与 ℵ<sub>1</sub> 一一对应——"维数不增加点的多少"。</div>
+<h1 id="c4">第 3 章　算法</h1>
+<h2 id="s13">3.1　算法与贪心法</h2>
+<div class="ex"><span class="tag tag-e">例题</span> 硬币面值 1、7、10，凑 15 元，贪心是否最优？</div>
+<p class="sol"><b>解：</b>贪心：10 + 5×1 = 6 枚；最优：7+7+1 = 3 枚。贪心给可行解但非最优。</p>
+<h2 id="s14">3.1*　基本算法（查找与排序）</h2><h3>求最大值</h3><pre class="formula">procedure max(a_1,…,a_n):
+  m := a_1
+  for i := 2 to n:
+     if a_i > m then m := a_i
+  return m</pre><h3>线性查找 vs 二分查找</h3><table><thead><tr><th>算法</th><th>前提</th><th>最坏比较次数</th></tr></thead><tbody><tr><td>线性查找 Linear</td><td>无序也可</td><td>O(n)</td></tr><tr><td>二分查找 Binary</td><td>必须<b>已排序</b></td><td>O(log n)</td></tr></tbody></table><div class="ex"><span class="tag tag-e">例题</span> 在有序表 5 13 19 21 37 56 64 75 80 88 92 100 中用二分查找 88。</div><p class="sol"><b>解：</b>每次取中点比较、折半区间：</p><pre class="formula">[5 …100] 中点56 < 88 → 取右半 [64…100]
+[64…100] 中点80 < 88 → 取右半 [88 92 100]
+[88 92 100] 中点92 > 88 → 取左半 [88]
+找到 88（位置 10）。共约 ⌈log₂12⌉ = 4 次比较</pre><h3>冒泡排序与插入排序（升序，输入 3 2 4 1 5）</h3><p><b>冒泡排序：</b>每趟相邻逆序就交换，把当前最大"冒"到末尾。</p><pre class="formula">3 2 4 1 5 → 2 3 4 1 5 → 2 3 1 4 5 → 2 3 1 4 5  (第1趟,5归位)
+2 3 1 4 5 → 2 3 1 4 5 → 2 1 3 4 5            (第2趟,4归位)
+… 最终 1 2 3 4 5。比较次数 O(n²)</pre><p><b>插入排序：</b>把每个元素插入到前面已排好的部分中的正确位置。</p><pre class="formula">3 | 2 4 1 5
+2 3 | 4 1 5    (插入2)
+2 3 4 | 1 5    (4 原位)
+1 2 3 4 | 5    (1 插到最前)
+1 2 3 4 5      (5 原位)   比较次数 O(n²)</pre><div class="note"><b>贪心算法</b>每步取"当前看似最优"的选择（如找零用大面额优先），简单但未必全局最优——见 §3.1 硬币反例。</div>
+<h2 id="s15">3.2–3.3　复杂度与 P / NP</h2>
+<pre class="formula">增长由慢到快：  1 &lt; log n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2<sup>n</sup> &lt; n!</pre>
+<table><thead><tr>
+<th>记号</th>
+<th>含义</th>
+</tr></thead><tbody>
+<tr>
+<td>O(g)</td>
+<td>上界（≤）</td>
+</tr>
+<tr>
+<td>Ω(g)</td>
+<td>下界（≥）</td>
+</tr>
+<tr>
+<td>Θ(g)</td>
+<td>紧界（=）</td>
+</tr>
+</tbody></table>
+<h3>渐近记号的严格定义（含见证 witnesses C、k）</h3>
+<div class="def"><span class="tag">定义</span> 大 O（Big-O，上界）
+<div class="defbody">称 <b>f(x) 是 O(g(x))</b>（记 f(x)=O(g(x))），若<b>存在</b>常数 C&gt;0 与 k，使得对<b>所有</b> x&gt;k 都有
+<pre class="formula">|f(x)| ≤ C·|g(x)|        ( 对所有 x &gt; k )</pre>
+这一对常数 (C, k) 称为这个估计的<b>见证（witnesses）</b>。直观：x 足够大时 f 增长<b>不快于</b> g。</div></div>
+<div class="def"><span class="tag">定义</span> 大 Ω（Big-Omega，下界）
+<div class="defbody">称 <b>f(x) 是 Ω(g(x))</b>，若存在 C&gt;0 与 k，使对所有 x&gt;k 有
+<pre class="formula">|f(x)| ≥ C·|g(x)|        ( 对所有 x &gt; k )</pre>
+即 x 足够大时 f 增长<b>不慢于</b> g。</div></div>
+<div class="def"><span class="tag">定义</span> 大 Θ（Big-Theta，紧界）
+<div class="defbody">称 <b>f(x) 是 Θ(g(x))</b>，若 f(x) <b>既是 O(g(x)) 又是 Ω(g(x))</b>；等价地，存在 C<sub>1</sub>,C<sub>2</sub>&gt;0 与 k 使
+<pre class="formula">C<sub>1</sub>·|g(x)| ≤ |f(x)| ≤ C<sub>2</sub>·|g(x)|    ( 对所有 x &gt; k )</pre>
+此时称 f、g <b>同阶</b>。</div></div>
+<p><b>用量词写出（英文考试常考这种形式）：</b></p>
+<pre class="formula">O :  ∃C&gt;0 ∃k ∀x ( x&gt;k → |f(x)| ≤ C|g(x)| )
+Ω :  ∃C&gt;0 ∃k ∀x ( x&gt;k → |f(x)| ≥ C|g(x)| )
+Θ :  ∃C<sub>1</sub>,C<sub>2</sub>&gt;0 ∃k ∀x ( x&gt;k → C<sub>1</sub>|g(x)| ≤ |f(x)| ≤ C<sub>2</sub>|g(x)| )</pre>
+<div class="ex"><span class="tag tag-e">例题 1（证 Big-O）</span> 证明 f(x) = x<sup>2</sup> + 2x + 1 是 O(x<sup>2</sup>)，并给出见证 C、k。</div>
+<p class="sol"><b>证：</b>当 x &gt; 1 时，0 ≤ 2x ≤ 2x<sup>2</sup> 且 0 ≤ 1 ≤ x<sup>2</sup>。于是</p>
+<pre class="formula">|x<sup>2</sup> + 2x + 1| = x<sup>2</sup> + 2x + 1
+              ≤ x<sup>2</sup> + 2x<sup>2</sup> + x<sup>2</sup>
+              = 4x<sup>2</sup> = 4·|x<sup>2</sup>|       ( 对所有 x &gt; 1 )</pre>
+<p class="sol">取见证 <b>C = 4，k = 1</b>，则对所有 x&gt;k 有 |f(x)| ≤ C|g(x)|，故 f(x) = O(x<sup>2</sup>)。∎</p>
+<div class="note"><b>找见证的套路　</b>把每个低次项都放大成最高次项（x ≤ x<sup>2</sup>、1 ≤ x<sup>2</sup>，只要 x&gt;1），系数相加得 C；放大所需的"x 足够大"门槛就是 k。见证<b>不唯一</b>：C=4,k=1 可用，C=7,k=1 或 C=4,k=10 也都成立。</div>
+<div class="ex"><span class="tag tag-e">例题 2（证 Big-Omega → Big-Theta）</span> 证明上面的 f(x) = x<sup>2</sup>+2x+1 又是 Ω(x<sup>2</sup>)，从而是 Θ(x<sup>2</sup>)。</div>
+<p class="sol"><b>证 Ω：</b>当 x &gt; 0 时，x<sup>2</sup> + 2x + 1 ≥ x<sup>2</sup> = 1·|x<sup>2</sup>|，取见证 <b>C = 1，k = 0</b>，故 f(x) = Ω(x<sup>2</sup>)。</p>
+<p class="sol"><b>合并：</b>由例题 1 得 1·|x<sup>2</sup>| ≤ |f(x)| ≤ 4·|x<sup>2</sup>|（x&gt;1），即 C<sub>1</sub>=1, C<sub>2</sub>=4, k=1，故 <b>f(x) = Θ(x<sup>2</sup>)</b>。∎</p>
+<div class="ex"><span class="tag tag-e">例题 3（证"不是"O）</span> 证明 f(x) = x<sup>2</sup> <b>不是</b> O(x)。</div>
+<p class="sol"><b>证（反证）：</b>若 x<sup>2</sup> = O(x)，则存在 C、k 使 x<sup>2</sup> ≤ C·x 对所有 x&gt;k 成立，即 x ≤ C。但只要取 x = max(k, C) + 1 就有 x &gt; C，矛盾。故 x<sup>2</sup> ≠ O(x)。∎</p>
+<p class="sol"><b>要点：</b>证"是 O"只需<b>找到一组</b> C、k；证"不是 O"要说明<b>对任意</b> C、k 都能找到反例 x。</p>
+<div class="ex"><span class="tag tag-e">例题 4（求和）</span> 证明 1 + 2 + … + n 是 Θ(n<sup>2</sup>)。</div>
+<p class="sol"><b>上界 O：</b>1+2+…+n ≤ n+n+…+n = n·n = n<sup>2</sup>，得 C=1,k=1。<br>
+<b>下界 Ω：</b>取后一半项，1+2+…+n ≥ (n/2)+…+n ≥ (n/2)·(n/2) = n<sup>2</sup>/4，得 C=1/4。<br>
+两者合起来：n<sup>2</sup>/4 ≤ 1+2+…+n ≤ n<sup>2</sup>，故 = Θ(n<sup>2</sup>)。∎</p>
+<h3>大 O 的运算法则</h3>
+<pre class="formula">若 f<sub>1</sub>=O(g<sub>1</sub>), f<sub>2</sub>=O(g<sub>2</sub>)，则
+  和:  f<sub>1</sub>+f<sub>2</sub> = O( max(|g<sub>1</sub>|, |g<sub>2</sub>|) )
+  积:  f<sub>1</sub>·f<sub>2</sub> = O( g<sub>1</sub>·g<sub>2</sub> )</pre>
+<p>推论：多项式 a<sub>n</sub>x<sup>n</sup>+…+a<sub>1</sub>x+a<sub>0</sub> 总是 Θ(x<sup>n</sup>)（最高次项决定阶）。</p>
+
+<ul>
+<li><b>P</b>：多项式时间可解（tractable）。</li>
+<li><b>NP</b>：解可在多项式时间内验证。</li>
+<li><b>NP 完全</b>：NP 中最难一类，SAT 是首个被证明的 NP 完全问题。</li>
+</ul>
+<h1 id="c5">第 4 章　数论与密码学（重点扩充）</h1>
+
+<h2 id="s16">4.1　整除与模算术</h2>
+<div class="def"><span class="tag">定义</span> 整除 (divides)
+<div class="defbody">设 a、b 是整数且 a ≠ 0。若存在整数 c 使 b = ac，则说 <b>a 整除 b</b>，记 <b>a | b</b>（a 是 b 的因子，b 是 a 的倍数）；否则记 a ∤ b。</div></div>
+<div class="thm"><span class="tag tag-t">定理 1（整除的性质）</span> 设 a、b、c 为整数，a ≠ 0：</div>
+<pre class="formula">(i)   a | b 且 a | c  ⟹  a | (b + c)
+(ii)  a | b          ⟹  a | bc      (对任意整数 c)
+(iii) a | b 且 b | c  ⟹  a | c       (传递性)</pre>
+<div class="thm"><span class="tag tag-t">推论</span> 若 a | b 且 a | c，则对任意整数 m、n 有 a | (mb + nc)。</div>
+
+<h3>带余除法（The Division Algorithm）</h3>
+<div class="def"><span class="tag">定义</span> 带余除法
+<div class="defbody">设 a 为整数、d 为正整数，则<b>存在唯一</b>的整数 q、r（0 ≤ r &lt; d）使 a = dq + r。其中 d 叫除数，a 叫被除数，q = a <b>div</b> d 叫商，r = a <b>mod</b> d 叫余数（余数非负）。</div></div>
+<div class="ex"><span class="tag tag-e">例题</span> 求 −11 div 3 与 −11 mod 3。</div>
+<p class="sol"><b>解：</b>需 0 ≤ r &lt; 3，故 −11 = 3·(−4) + 1，得 q = −4，r = 1。即 −11 mod 3 = 1（<b>注意余数恒非负</b>，不是 −2）。</p>
+
+<h3>模算术（Modular Arithmetic）</h3>
+<div class="def"><span class="tag">定义</span> 同余 (congruence)
+<div class="defbody">若 m | (a − b)（m 正整数），则说 a 与 b <b>模 m 同余</b>，记 <b>a ≡ b (mod m)</b>；否则 a ≢ b (mod m)。</div></div>
+<div class="thm"><span class="tag tag-t">定理 3</span> a ≡ b (mod m) ⟺ 存在整数 k 使 a = b + km ⟺ a mod m = b mod m。</div>
+<div class="thm"><span class="tag tag-t">定理 5（同余可加可乘）</span> 若 a ≡ b (mod m) 且 c ≡ d (mod m)，则</div>
+<pre class="formula">a + c ≡ b + d (mod m)
+a · c ≡ b · d (mod m)</pre>
+<div class="ex"><span class="tag tag-e">例题</span> 已知 7 ≡ 2 (mod 5)、11 ≡ 1 (mod 5)，求 7+11 与 7·11 模 5。</div>
+<p class="sol"><b>解：</b>由定理 5：7+11 ≡ 2+1 = 3 (mod 5)，7·11 ≡ 2·1 = 2 (mod 5)。验证：18 mod 5 = 3 ✓，77 mod 5 = 2 ✓。</p>
+<div class="note"><b>注　</b>同余可加、可减、可乘，但<b>不能随意相除</b>——除法需除数与模 m 互素（见 §4.3 定理 7：ac ≡ bc (mod m) 且 gcd(c,m)=1 ⟹ a ≡ b (mod m)）。</div>
+<p><b>模 m 算术（Z_m）：</b>在集合 Z_m = {0,1,…,m−1} 上定义 a +_m b = (a+b) mod m，a ·_m b = (a·b) mod m，满足封闭、结合、交换、有单位元等性质。这是后续模幂、密码学的运算基础。</p>
+
+<h2 id="s17">4.2　整数表示与算法</h2>
+<div class="def"><span class="tag">定义</span> b 进制展开（定理1）
+<div class="defbody">b>1 时正整数 n 唯一表示为 n = a<sub>k</sub> b<sup>k</sup> + … + a<sub>1</sub> b + a<sub>0</sub>（0 ≤ a<sub>i</sub> < b, a<sub>k</sub> ≠ 0），记 (a<sub>k</sub>…a<sub>1</sub>a<sub>0</sub>)<sub>b</sub>。</div>
+</div>
+<div class="ex"><span class="tag tag-e">例题</span> 求十进制：(10101 1111)<sub>2</sub> = ?</div>
+<p class="sol"><b>解：</b>1·2⁸+1·2⁶+1·2⁴+1·2³+1·2²+1·2¹+1·2⁰ = 256+64+16+8+4+2+1 = 351。</p>
+<div class="ex"><span class="tag tag-e">例题</span> 求十六进制 (2AE0B)<sub>16</sub> 的十进制。</div>
+<p class="sol"><b>解：</b>2·16⁴ + 10·16³ + 14·16² + 0·16 + 11 = 131072+40960+3584+0+11 = 175627。</p>
+<h3>进制转换算法（除基取余，余数倒序读）</h3>
+<pre class="formula">procedure base<sub>b</sub><sub>e</sub>xpansion(n, b):<br>  q := n ; k := 0<br>  while q ≠ 0:<br>     a<sub>k</sub> := q mod b ; q := q div b ; k := k+1<br>  return (a<sub>k-1</sub> … a<sub>1</sub> a<sub>0</sub>)<sub>b</sub></pre>
+<div class="ex"><span class="tag tag-e">例题</span> 求 (12345)<sub>10</sub> 的八进制展开。</div>
+<p class="sol"><b>解：</b>连续除以 8：</p>
+<pre class="formula">12345 = 8·1543 + 1<br> 1543 = 8· 192 + 7<br>  192 = 8·  24 + 0<br>   24 = 8·   3 + 0<br>    3 = 8·   0 + 3<br>余数倒序 → (30071)<sub>8</sub></pre>
+<div class="note"><b>注　</b>二↔八↔十六进制互转：八进制每 3 位二进制一组、十六进制每 4 位一组。例 (11 1110 1011 1100)<sub>2</sub> = (37274)<sub>8</sub> = (3EBC)<sub>16</sub>。</div>
+<h2 id="s18">4.2*　二进制模幂运算（大整数求模，重点）</h2>
+<p>密码学需高效计算 <b>b<sup>n</sup> mod m</b>（b、n、m 都是大整数）。把指数 n 写成二进制 n = (a<sub>k-1</sub>…a<sub>1</sub>a<sub>0</sub>)<sub>2</sub>，反复平方得 b, b², b⁴, …，再把 a<sub>j</sub>=1 的项相乘并随时取模。</p>
+<h3>定理依据 ①：为什么可以"每步先取模"</h3>
+<div class="thm"><span class="tag tag-t">定理（模运算的可乘性，源自 §4.1 定理 5）</span> 对任意整数 a、b 与正整数 m：</div>
+<pre class="formula">(a · b) mod m = ( (a mod m) · (b mod m) ) mod m
+(a + b) mod m = ( (a mod m) + (b mod m) ) mod m</pre>
+<p><b>依据：</b>§4.1 定理 5 说"若 a ≡ b (mod m) 且 c ≡ d (mod m)，则 a·c ≡ b·d (mod m)"。由于 a ≡ (a mod m)、b ≡ (b mod m)，两式相乘即得上式。它保证<b>在每次平方/相乘后立即对 m 取模都不改变最终结果</b>，从而把中间数始终压在 m<sup>2</sup> 以内——这正是"大整数求模"高效的根本原因。</p>
+<h3>定理依据 ②：为什么反复平方就能得到 b<sup>n</sup></h3>
+<p>设指数 n 的二进制展开 n = (a<sub>k-1</sub>…a<sub>1</sub>a<sub>0</sub>)<sub>2</sub> = Σ<sub>j=0</sub><sup>k-1</sup> a<sub>j</sub>·2<sup>j</sup>（a<sub>j</sub>∈{0,1}）。由指数律 b<sup>x+y</sup>=b<sup>x</sup>b<sup>y</sup>：</p>
+<pre class="formula">b<sup>n</sup> = b<sup>(Σ a<sub>j</sub>2<sup>j</sup>)</sup> = ∏<sub>j=0</sub><sup>k-1</sup> b<sup>(a<sub>j</sub>·2<sup>j</sup>)</sup> = ∏<sub>{ j : a<sub>j</sub>=1 }</sub> b<sup>(2<sup>j</sup>)</sup></pre>
+<p>而各个"二次幂的幂" b<sup>(2<sup>j</sup>)</sup> 满足<b>反复平方递推</b>：</p>
+<pre class="formula">b<sup>(2<sup>0</sup>)</sup> = b ,    b<sup>(2<sup>j+1</sup>)</sup> = ( b<sup>(2<sup>j</sup>)</sup> )<sup>2</sup></pre>
+<p>故只需依次平方得到 b, b<sup>2</sup>, b<sup>4</sup>, b<sup>8</sup>, …（共 k 次，每次对 m 取模），再把指数位 a<sub>j</sub>=1 对应的项连乘（每次取模）即得 b<sup>n</sup> mod m。算法里 <code>power</code> 反复平方、<code>x</code> 仅在 a<sub>i</sub>=1 时累乘，依据正是 ① 与 ②。</p>
+<pre class="formula">procedure modular<sub>e</sub>xponentiation(b, n=(a<sub>k-1</sub>…a<sub>0</sub>)<sub>2</sub>, m):<br>  x := 1 ; power := b mod m<br>  for i := 0 to k−1:<br>     if a<sub>i</sub> = 1 then x := (x · power) mod m<br>     power := (power · power) mod m<br>  return x   { x = b<sup>n</sup> mod m }</pre>
+<p>复杂度 O((log m)² · log n) 位运算。</p>
+<div class="ex"><span class="tag tag-e">例题</span> （讲义例）用此方法计算 3<sup>11</sup>（不取模）。</div>
+<p class="sol"><b>解：</b>11 = (1011)<sub>2</sub>，故 3<sup>11</sup> = 3⁸·3²·3¹：</p>
+<pre class="formula">3<sup>11</sup> = ((3²)²)² · 3² · 3 = (81)²·9·3 = 6561·9·3 = 177147</pre>
+<div class="ex"><span class="tag tag-e">例题</span> （讲义例，本处给出完整解答）计算 3<sup>644</sup> mod 645。</div>
+<p class="sol"><b>解：</b>644 = (1010000100)<sub>2</sub> = 2⁹+2⁷+2²，所以 3<sup>644</sup> = 3<sup>512</sup>·3<sup>128</sup>·3⁴ (mod 645)。先反复平方求各次幂模 645：</p>
+<pre class="formula">3<sup>1</sup>  ≡ 3       3<sup>2</sup>  ≡ 9       3<sup>4</sup>  ≡ 81<br>3<sup>8</sup>  ≡ 111     3<sup>16</sup> ≡ 66      3<sup>32</sup> ≡ 486<br>3<sup>64</sup> ≡ 126     3<sup>128</sup>≡ 396     3<sup>256</sup>≡ 81<br>3<sup>512</sup>≡ 111<br>相乘: 3<sup>644</sup> ≡ 3<sup>512</sup>·3<sup>128</sup>·3<sup>4</sup><br>            ≡ 111 · 396 · 81  (mod 645)<br>111·396 = 43956 ≡ 96 ;  96·81 = 7776 ≡ 36<br>∴ 3<sup>644</sup> mod 645 = 36</pre>
+<div class="note"><b>注　</b>每一步平方/相乘后立即对 m 取模，把中间数控制在 m² 以内——这是"大整数求模"高效的关键。</div>
+<h2 id="s19">4.3　素数与最大公约数</h2>
+<div class="thm"><span class="tag tag-t">定理 （算术基本定理）</span> 每个 >1 的整数都能唯一分解为素数之积（不计次序）。如 100 = 2²·5²，999 = 3³·37。</div>
+<p><b>试除判素：</b>若 n 是合数，则它有一个 ≤ √n 的素因子（埃拉托斯特尼筛法据此筛素数）。</p>
+<h3>用质因数分解求 GCD / LCM</h3>
+<pre class="formula">a = Π p<sub>i</sub><sup>a<sub>i</sub></sup> ,  b = Π p<sub>i</sub><sup>b<sub>i</sub></sup><br>gcd(a,b) = Π p<sub>i</sub><sup>min(a<sub>i</sub>,b<sub>i</sub>)</sup><br>lcm(a,b) = Π p<sub>i</sub><sup>max(a<sub>i</sub>,b<sub>i</sub>)</sup><br>定理5:  a·b = gcd(a,b) · lcm(a,b)</pre>
+<div class="ex"><span class="tag tag-e">例题</span> 120 = 2³·3·5，500 = 2²·5³，求 gcd。</div>
+<p class="sol"><b>解：</b>gcd = 2<sup>min(3,2)</sup>·3<sup>min(1,0)</sup>·5<sup>min(1,3)</sup> = 2²·3⁰·5¹ = 20。</p>
+<h3>欧几里得算法（辗转相除）</h3>
+<p>原理 gcd(a,b) = gcd(b, a mod b)，效率 O(log b)（Lamé 定理：除法次数 ≤ b 的十进制位数的 5 倍）。</p>
+<div class="ex"><span class="tag tag-e">例题</span> 求 gcd(91, 287)。</div>
+<p class="sol"><b>解：</b></p>
+<pre class="formula">287 = 91·3 + 14<br> 91 = 14·6 + 7<br> 14 =  7·2 + 0    ← 末非零余数<br>gcd(287,91) = 7</pre>
+<h3>Bézout 定理：gcd 表为线性组合</h3>
+<div class="thm"><span class="tag tag-t">定理 （Bézout）</span> 存在整数 s、t 使 gcd(a,b) = sa + tb（s、t 称 Bézout 系数）。</div>
+<div class="ex"><span class="tag tag-e">例题</span> 把 gcd(252,198)=18 表为 252、198 的线性组合。</div>
+<p class="sol"><b>解：</b>先欧几里得，再回代：</p>
+<pre class="formula">252 = 1·198 + 54<br>198 = 3· 54 + 36<br> 54 = 1· 36 + 18<br> 36 = 2· 18<br>回代: 18 = 54 − 1·36<br>         = 54 − (198 − 3·54) = 4·54 − 198<br>         = 4·(252 − 198) − 198 = 4·252 − 5·198</pre>
+<h2 id="s20">4.4　解同余方程</h2>
+<div class="def"><span class="tag">定义</span> 线性同余方程
+<div class="defbody">ax ≡ b (mod m)。求解关键是 a 的逆元 ā：满足 āa ≡ 1 (mod m)。当 gcd(a,m)=1 时逆元存在且模 m 唯一。</div>
+</div>
+<div class="ex"><span class="tag tag-e">例题</span> 求 3 模 7 的逆元，并解 3x ≡ 4 (mod 7)。</div>
+<p class="sol"><b>解：</b>由 7 = 2·3 + 1 得 −2·3 + 1·7 = 1，故 −2（≡5）是 3 的逆元。两边乘 −2：x ≡ −8 ≡ 6 (mod 7)。解为 x ≡ 6 (mod 7)。</p>
+<div class="ex"><span class="tag tag-e">例题</span> 求 101 模 4620 的逆元。</div>
+<p class="sol"><b>解：</b>欧几里得得 gcd=1，回代得 1 = 26·101 − 35·4620 的形式（扩展后系数 1601），故逆元为 <b>1601</b>。</p>
+<h3>中国剩余定理 CRT</h3>
+<div class="thm"><span class="tag tag-t">定理 （CRT）</span> 若 m<sub>1</sub>,…,m<sub>k</sub> 两两互素，则方程组 x ≡ a<sub>i</sub> (mod m<sub>i</sub>) 在模 m = ∏m<sub>i</sub> 下有唯一解 x = Σ a<sub>i</sub> M<sub>i</sub> y<sub>i</sub>，其中 M<sub>i</sub> = m/m<sub>i</sub>，y<sub>i</sub> 是 M<sub>i</sub> 模 m<sub>i</sub> 的逆元。</div>
+<div class="ex"><span class="tag tag-e">例题</span> （孙子算经）x≡2(mod3)，x≡3(mod5)，x≡2(mod7)。</div>
+<p class="sol"><b>解：</b></p>
+<pre class="formula">m = 105 ;  M<sub>1</sub>=35, M<sub>2</sub>=21, M<sub>3</sub>=15<br>逆元: 35·2≡1(mod3)→y<sub>1</sub>=2 ; 21≡1(mod5)→y<sub>2</sub>=1 ; 15≡1(mod7)→y<sub>3</sub>=1<br>x = 2·35·2 + 3·21·1 + 2·15·1 = 233 ≡ 23 (mod 105)</pre>
+<p><b>歌诀（秦九韶/程大位）：</b>"三人同行七十稀，五树梅花廿一支，七子团圆正半月，除百零五便得知。"即余数分别 ×70、×21、×15 再对 105 取模。</p>
+<h3>回代法（back substitution，模不必整体公式）</h3>
+<div class="ex"><span class="tag tag-e">例题</span> x≡1(mod5)，x≡2(mod6)，x≡3(mod7)。</div>
+<p class="sol"><b>解：</b>逐式代入：x=5t+1 代入第二式得 t≡5(mod6)→t=6u+5→x=30u+26；代入第三式得 u≡6(mod7)→x=210v+206。解 x ≡ 206 (mod 210)。</p>
+<h2 id="s21">4.4*　费马小定理与伪素数</h2>
+<div class="thm"><span class="tag tag-t">定理 3（费马小定理）</span> p 素数、p∤a ⟹ a<sup>p−1</sup> ≡ 1 (mod p)；对任意整数 a 有 a<sup>p</sup> ≡ a (mod p)。</div>
+<div class="ex"><span class="tag tag-e">例题</span> 求 7<sup>222</sup> mod 11。</div>
+<p class="sol"><b>解：</b>由费马 7<sup>10</sup> ≡ 1 (mod 11)。222 = 22·10 + 2：</p>
+<pre class="formula">7<sup>222</sup> = (7<sup>10</sup>)<sup>22</sup>·7² ≡ 1·49 ≡ 5 (mod 11)</pre>
+<ul>
+<li><b>伪素数</b>：合数 n 若满足 b<sup>n−1</sup> ≡ 1 (mod n) 则称对基 b 的伪素数，如 341=11·31 对基 2。</li>
+<li><b>Carmichael 数</b>：对所有 gcd(b,n)=1 的 b 都满足上式的合数，如 561 = 3·11·17。</li>
+<li><b>原根</b>：r 是模素数 p 的原根，若 Z<sub>p</sub> 每个非零元都是 r 的幂。如 2 是 11 的原根（2¹…2¹⁰ 跑遍 1–10）。</li>
+<li><b>离散对数</b>：r<sup>e</sup> ≡ a (mod p) 中由 a 求 e 很难——RSA/密码学的基础（已知 p,r,e 求 a 易，反之难）。</li>
+</ul>
+<h2 id="s22">4.6　密码学（RSA 概要）</h2>
+<ul>
+<li><b>公钥 (n,e)</b>：n = pq（两大素数之积），e 与 (p−1)(q−1) 互素。</li>
+<li><b>加密</b>：c = m<sup>e</sup> mod n（二进制模幂）。</li>
+<li><b>解密</b>：m = c<sup>d</sup> mod n，d 是 e 关于 (p−1)(q−1) 的逆元。</li>
+<li><b>安全性</b>：依赖大整数分解的困难性。</li>
+</ul>
+<h1 id="c6">第 5 章　归纳与递归</h1>
+<h2 id="s23">5.1　数学归纳法</h2>
+<p>证 P(n) 对所有 n≥n<sub>0</sub> 成立：① 基础步验证 P(n<sub>0</sub>)；② 归纳步设 P(k) 真，证 P(k+1) 真。其正确性由良序性保证。</p>
+<div class="ex"><span class="tag tag-e">例题</span> 例1：证明 1+2+…+n = n(n+1)/2。</div>
+<p class="sol"><b>解：</b>基础 n=1: 1=1·2/2 ✓。归纳：1+…+k+(k+1) = k(k+1)/2+(k+1) = (k+1)(k+2)/2 ✓。</p>
+<div class="ex"><span class="tag tag-e">例题</span> 例：证明 2<sup>n</sup> < n! 对一切 n ≥ 4。</div>
+<p class="sol"><b>解：</b>基础 n=4: 16 < 24 ✓。归纳：2<sup>k+1</sup> = 2·2<sup>k</sup> < 2·k! < (k+1)·k! = (k+1)! ✓。</p>
+<div class="ex"><span class="tag tag-e">例题</span> 例：证明 n³ − n 能被 3 整除。</div>
+<p class="sol"><b>解：</b>基础 n=1: 0 可被 3 整除 ✓。归纳：(k+1)³−(k+1) = (k³−k) + 3(k²+k)，两项都被 3 整除 ✓。</p>
+<div class="ex"><span class="tag tag-e">例题</span> 例3（铺砖）：2<sup>n</sup>×2<sup>n</sup> 棋盘去掉一格，可用 L 形三格骨牌铺满。</div>
+<p class="sol"><b>解：</b>基础 n=1：2×2 去一格恰好一块 L 形。归纳：把 2<sup>k+1</sup> 棋盘四等分为四块 2<sup>k</sup>，缺格所在块用归纳假设铺；其余三块在中心交汇处各留一格，正好用一块 L 形覆盖 → 全部铺满。</p>
+<div class="ex"><span class="tag tag-e">例题</span> 例4：|S|=n ⟹ |P(S)|=2<sup>n</sup>。</div>
+<p class="sol"><b>解：</b>基础 n=0: P(∅)={∅}，|P|=1=2⁰。归纳：T=S∪{a}，T 的子集分"含 a"与"不含 a"两类，各 2<sup>k</sup> 个，故 |P(T)| = 2·2<sup>k</sup> = 2<sup>k+1</sup>。</p>
+<h2 id="s24">5.2　强归纳与良序性</h2>
+<p><b>强归纳</b>：归纳步假设 P(n<sub>0</sub>),…,P(k) 全为真，再证 P(k+1)。普通归纳难证时改用它。</p>
+<div class="def"><span class="tag">定义</span> 良序性
+<div class="defbody">ℤ⁺（及任意非负整数集）的每个非空子集都有最小元——与数学归纳法等价。</div>
+</div>
+<div class="ex"><span class="tag tag-e">例题</span> 例4：证明 n≥3 时 f<sub>n</sub> > α<sup>n−2</sup>，其中 α=(1+√5)/2（斐波那契下界）。</div>
+<p class="sol"><b>解：</b>强归纳。基础 P(3),P(4) 直接验证。归纳：用 α²=α+1 及 f<sub>k+1</sub>=f<sub>k</sub>+f<sub>k−1</sub>，由 P(k)、P(k−1) 推出 f<sub>k+1</sub> > α<sup>k−2</sup>+α<sup>k−3</sup> = α<sup>k−3</sup>(α+1) = α<sup>k−3</sup>·α² = α<sup>k−1</sup> ✓。此结论用于证 Lamé 定理。</p>
+<h2 id="s25">5.3　递归定义与结构归纳</h2>
+<p>递归定义 = 基础步（初始元素）+ 递归步（生成规则）。</p>
+<pre class="formula">阶乘:    f(0)=1,  f(n+1)=(n+1)·f(n)<br>斐波那契: f<sub>0</sub>=0, f<sub>1</sub>=1, f<sub>n</sub>=f<sub>n−1</sub>+f<sub>n−2</sub>  → 0,1,1,2,3,5,8,…</pre>
+<div class="ex"><span class="tag tag-e">例题</span> 递归定义集合 S：基础 3∈S；递归 x,y∈S ⟹ x+y∈S。S 是什么？</div>
+<p class="sol"><b>解：</b>生成 3,6,9,12,…，即 S = 所有 3 的正倍数。</p>
+<p><b>结构归纳</b>：对递归定义的对象，先证基础元素满足性质，再证由旧元素生成的新元素也满足。例如对字符串 w 递归定义长度 l(w)、对二叉树定义结点数等。</p>
+<h2 id="s26">5.4　递归算法</h2>
+<p>递归算法调用自身求解更小的实例，如递归阶乘、递归求 gcd、归并排序。其复杂度常用第 8 章的递推关系分析。</p>
+<h1 id="c7">第 6 章　计数</h1>
+<h2 id="s27">6.1　计数基础</h2>
+<ul>
+<li><b>乘法法则</b>：任务分 k 步、各步 n<sub>i</sub> 种 → n<sub>1</sub>·n<sub>2</sub>·…·n<sub>k</sub>。</li>
+<li><b>加法法则</b>：互斥的几类相加。</li>
+<li><b>减法法则（容斥）</b>：|A∪B| = |A|+|B|−|A∩B|。</li>
+</ul>
+<div class="ex"><span class="tag tag-e">例题</span> 长度 10 的比特串，首尾都是 1 的有几个？</div>
+<p class="sol"><b>解：</b>首尾固定为 1，中间 8 位自由：2⁸ = 256 个。</p>
+<div class="ex"><span class="tag tag-e">例题</span> 1–300 中取 3 个不同的数，使三数之和被 3 整除，有几种？（讲义例6）</div>
+<p class="sol"><b>解：</b>按模 3 分类，A(≡1)、B(≡2)、C(≡0) 各 100 个。三数和被 3 整除的情形：三个同类 (1,1,1),(2,2,2),(0,0,0)，或三类各取一个：</p>
+<pre class="formula">C(100,3)·3 + 100·100·100 = 3·161700 + 1000000 = 1485100</pre>
+<div class="ex"><span class="tag tag-e">例题</span> 长度 4 且不含两个相邻 1 的比特串有几个？（讲义例9）</div>
+<p class="sol"><b>解：</b>设 a<sub>n</sub> 为长度 n 的此类串数，满足 a<sub>n</sub>=a<sub>n−1</sub>+a<sub>n−2</sub>（斐波那契型），a<sub>1</sub>=2,a<sub>2</sub>=3 → a<sub>3</sub>=5,a<sub>4</sub>=8。共 8 个。</p>
+<h2 id="s28">6.2　鸽巢原理</h2>
+<div class="thm"><span class="tag tag-t">定理 1（鸽巢/Dirichlet）</span> k+1 个或更多物体放入 k 个盒子，则至少一个盒子含 ≥2 个。</div>
+<div class="thm"><span class="tag tag-t">定理 （广义）</span> N 个物体放入 k 个盒子，则至少一个盒子含 ≥ ⌈N/k⌉ 个。</div>
+<div class="ex"><span class="tag tag-e">例题</span> 任取 367 人，必有两人同日生日。</div>
+<p class="sol"><b>解：</b>一年至多 366 天，367 > 366，鸽巢原理立得。</p>
+<div class="ex"><span class="tag tag-e">例题</span> 从 1–8 中任取 5 个数，必有两个数之和为 9。</div>
+<p class="sol"><b>解：</b>把 {1,8},{2,7},{3,6},{4,5} 看作 4 个盒子，取 5 个数必有两个落入同一盒，其和为 9。</p>
+<div class="def"><span class="tag">定义</span> Ramsey 数 R(m,n)
+<div class="defbody">聚会中必有 m 个互相认识或 n 个互相不认识的最少人数。R(3,3)=6。</div>
+</div>
+<h2 id="s29">6.3　排列与组合</h2>
+<pre class="formula">排列 P(n,r) = n!/(n−r)!        （有序）<br>组合 C(n,r) = n!/[r!(n−r)!]     （无序）<br>对称性 C(n,r) = C(n,n−r)</pre>
+<div class="ex"><span class="tag tag-e">例题</span> 球队 8 女 7 男，选 6 女 5 男上场，有几种？（讲义例1）</div>
+<p class="sol"><b>解：</b>C(8,6)·C(7,5) = 28·21 = 588。</p>
+<div class="ex"><span class="tag tag-e">例题</span> 若改为"上场 11 人且男生至多 5 人"呢？</div>
+<p class="sol"><b>解：</b>按男生数 5、4、3 分类相加：C(8,6)C(7,5) + C(8,7)C(7,4) + C(8,8)C(7,3)。</p>
+<div class="def"><span class="tag">定义</span> 组合证明
+<div class="defbody">双计数（两种方式数同一集合）或双射（建立两集合一一对应）证明恒等式。</div>
+</div>
+<h2 id="s30">6.4　二项式系数</h2>
+<div class="thm"><span class="tag tag-t">定理 （二项式定理）</span> </div>
+<pre class="formula">(x+y)<sup>n</sup> = Σ<sub>k=0</sub><sup>n</sup> C(n,k) x<sup>n−k</sup> y<sup>k</sup></pre>
+<pre class="formula">推论: Σ<sub>k=0</sub><sup>n</sup> C(n,k) = 2<sup>n</sup><br>      Σ<sub>k=0</sub><sup>n</sup> (−1)<sup>k</sup> C(n,k) = 0</pre>
+<div class="thm"><span class="tag tag-t">定理 （Pascal 恒等式）</span> C(n+1,k) = C(n,k−1) + C(n,k)——杨辉三角的构造规则。</div>
+<div class="thm"><span class="tag tag-t">定理 （Vandermonde）</span> C(m+n,r) = Σ<sub>k=0</sub><sup>r</sup> C(m,r−k)·C(n,k)。</div>
+<h2 id="s31">6.5　广义排列与组合（核心，题型最多）</h2>
+<h3>① 可重复排列</h3>
+<div class="thm"><span class="tag tag-t">定理 1</span> 允许重复的 r-排列数 = n<sup>r</sup>。</div>
+<div class="ex"><span class="tag tag-e">例题</span> 用 26 字母组成长度 10 的字符串：26<sup>10</sup> 种。</div>
+<h3>② 不可区分对象的排列</h3>
+<div class="thm"><span class="tag tag-t">定理 2</span> n 个对象含 n<sub>1</sub> 个第1类…n<sub>k</sub> 个第k类不可区分，则排列数 = n!/(n<sub>1</sub>! n<sub>2</sub>! … n<sub>k</sub>!)。</div>
+<div class="ex"><span class="tag tag-e">例题</span> 单词 SUCCESS 的字母重排有几种？</div>
+<p class="sol"><b>解：</b>S×3, C×2, U×1, E×1，共 7 字母：7!/(3!2!1!1!) = 5040/12 = 420。</p>
+<div class="ex"><span class="tag tag-e">例题</span> 单词 MISSISSIPPI 全用，有几种？（讲义例3）</div>
+<p class="sol"><b>解：</b>M×1, I×4, S×4, P×2，共 11 字母：11!/(1!4!4!2!) = 34650。</p>
+<h3>③ 圆排列</h3>
+<div class="thm"><span class="tag tag-t">定理 3</span> n 个对象的 r-圆排列数 = P(n,r)/r。</div>
+<div class="ex"><span class="tag tag-e">例题</span> 7 人围圆桌就座：P(7,7)/7 = 7!/7 = 6! = 720 种。</div>
+<h3>④ 可重复组合（隔板/星条法）</h3>
+<div class="thm"><span class="tag tag-t">定理 4</span> 从 n 元集合允许重复取 r-组合，数目 = C(n−1+r, r)。</div>
+<p>星条法：r 个星表示取到的元素，n−1 个隔板把元素分成 n 类。</p>
+<div class="ex"><span class="tag tag-e">例题</span> 方程 x<sub>1</sub>+x<sub>2</sub>+x<sub>3</sub>+x<sub>4</sub> = 16 的非负整数解有几个？</div>
+<p class="sol"><b>解：</b>n=4, r=16：C(4−1+16,16) = C(19,16) = C(19,3) = 969。</p>
+<div class="ex"><span class="tag tag-e">例题</span> 10 个相同的球放入 8 个不同的盒子（讲义题）。</div>
+<p class="sol"><b>解：</b>不可区分物体、可区分盒子：C(8+10−1,10) = C(17,10) = 19448。</p>
+<h3>⑤ 放球入盒：四种情形总表</h3>
+<table><thead><tr>
+<th>物体</th>
+<th>盒子</th>
+<th>公式/方法</th>
+</tr></thead><tbody>
+<tr>
+<td>可区分</td>
+<td>可区分（每盒 n<sub>i</sub> 个）</td>
+<td>n!/(n<sub>1</sub>!…n<sub>k</sub>!)</td>
+</tr>
+<tr>
+<td>不可区分</td>
+<td>可区分</td>
+<td>C(k+n−1, n)（可重复组合）</td>
+</tr>
+<tr>
+<td>可区分</td>
+<td>不可区分</td>
+<td>ΣS(n,j)（第二类 Stirling 数）</td>
+</tr>
+<tr>
+<td>不可区分</td>
+<td>不可区分</td>
+<td>整数拆分枚举</td>
+</tr>
+</tbody></table>
+<div class="ex"><span class="tag tag-e">例题</span> 发 5 张牌给 4 个玩家（其余入牌堆），从 52 张：可区分物体入可区分盒子。</div>
+<p class="sol"><b>解：</b>= 52!/(5!·5!·5!·5!·32!)（四手各5张+牌堆32张）。</p>
+<h3>第二类 Stirling 数 S(n,j)</h3>
+<pre class="formula">S(r,1)=S(r,r)=1 ,  S(r,2)=2<sup>r−1</sup>−1 ,  S(r,r−1)=C(r,2)<br>递推: S(r+1,n) = S(r,n−1) + n·S(r,n)</pre>
+<div class="ex"><span class="tag tag-e">例题</span> 4 名不同员工分到 3 间相同办公室（可空）。</div>
+<p class="sol"><b>解：</b>S(4,3)+S(4,2)+S(4,1) = 6+7+1 = 14（也可枚举：4|3+1|2+2|2+1+1 = 1+4+3+6 = 14）。</p>
+<h1 id="c8">第 8 章　高级计数技术</h1>
+<h2 id="s32">8.2　求解线性递推关系</h2>
+<div class="def"><span class="tag">定义</span> k 阶常系数线性齐次递推
+</div>
+<pre class="formula">a<sub>n</sub> = c<sub>1</sub> a<sub>n−1</sub> + … + c<sub>k</sub> a<sub>n−k</sub>   (c<sub>k</sub> ≠ 0)</pre>
+<div class="ex"><span class="tag tag-e">例题</span> 判断类型（讲义例1）。</div>
+<table><thead><tr>
+<th>递推</th>
+<th>类型</th>
+</tr></thead><tbody>
+<tr>
+<td>a<sub>n</sub> = 1.02 a<sub>n−1</sub></td>
+<td>线性·常系数·齐次·1阶</td>
+</tr>
+<tr>
+<td>a<sub>n</sub> = 1.02 a<sub>n−1</sub> + 2<sup>n−1</sup></td>
+<td>线性·常系数·非齐次·1阶</td>
+</tr>
+<tr>
+<td>a<sub>n</sub> = n a<sub>n−1</sub> + n² a<sub>n−2</sub> + a<sub>n−1</sub>a<sub>n−2</sub></td>
+<td>非线性·非常系数·齐次·2阶</td>
+</tr>
+</tbody></table>
+<h3>齐次求解步骤</h3>
+<ol>
+<li>写特征方程 r<sup>k</sup> = c<sub>1</sub> r<sup>k−1</sup>+…+c<sub>k</sub>；</li>
+<li>求特征根；</li>
+<li><b>单根 r</b>：项 α·r<sup>n</sup>；<b>m 重根 r</b>：项 (α<sub>0</sub>+α<sub>1</sub> n+…+α<sub>m−1</sub>n<sup>m−1</sup>)·r<sup>n</sup>；</li>
+<li>用初始条件定系数。</li>
+</ol>
+<div class="ex"><span class="tag tag-e">例题</span> a<sub>n</sub> = a<sub>n−1</sub> + 2a<sub>n−2</sub>，a<sub>0</sub>=2，a<sub>1</sub>=7。</div>
+<p class="sol"><b>解：</b>r²=r+2 → (r−2)(r+1)=0 → r=2,−1。a<sub>n</sub>=α·2<sup>n</sup>+β·(−1)<sup>n</sup>，代入得 α=3,β=−1：</p>
+<pre class="formula">a<sub>n</sub> = 3·2<sup>n</sup> − (−1)<sup>n</sup></pre>
+<div class="ex"><span class="tag tag-e">例题</span> 斐波那契的闭式（Binet 公式）。</div>
+<p class="sol"><b>解：</b>r²=r+1 → r=(1±√5)/2。由 f<sub>0</sub>=0,f<sub>1</sub>=1 定系数：</p>
+<pre class="formula">f<sub>n</sub> = (1/√5) [ ((1+√5)/2)<sup>n</sup> − ((1−√5)/2)<sup>n</sup> ]</pre>
+<div class="ex"><span class="tag tag-e">例题</span> 重根例：r²−6r+9=0 有二重根 r=3。</div>
+<p class="sol"><b>解：</b>通解 a<sub>n</sub> = (α<sub>0</sub> + α<sub>1</sub> n)·3<sup>n</sup>。</p>
+<h3>非齐次：特解形式（定理 6）</h3>
+<p>对 + F(n)，F(n) = (b<sub>t</sub> n<sup>t</sup>+…+b<sub>0</sub>)·s<sup>n</sup>：</p>
+<pre class="formula">s 不是特征根:  f(n) = (p<sub>t</sub> n<sup>t</sup>+…+p<sub>0</sub>)·s<sup>n</sup><br>s 是 m 重特征根: f(n) = n<sup>m</sup>·(p<sub>t</sub> n<sup>t</sup>+…+p<sub>0</sub>)·s<sup>n</sup></pre>
+<h2 id="s33">8.3　分治算法与主定理</h2>
+<div class="def"><span class="tag">定义</span> 分治递推
+<div class="defbody">f(n) = a·f(n/b) + g(n)。</div>
+</div>
+<div class="thm"><span class="tag tag-t">定理 （主定理 Master Theorem）</span> f(n)=a f(n/b)+c n<sup>d</sup>（a≥1,b>1）则：a<b<sup>d</sup> → Θ(n<sup>d</sup>)；a=b<sup>d</sup> → Θ(n<sup>d</sup> log n)；a>b<sup>d</sup> → Θ(n<sup>log<sub>b</sub> a</sup>)。</div>
+<table><thead><tr>
+<th>算法</th>
+<th>递推</th>
+<th>复杂度</th>
+</tr></thead><tbody>
+<tr>
+<td>二分查找</td>
+<td>f(n)=f(n/2)+2</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td>归并排序</td>
+<td>M(n)=2M(n/2)+n</td>
+<td>O(n log n)</td>
+</tr>
+<tr>
+<td>大整数快速乘</td>
+<td>f(n)=3f(n/2)+cn</td>
+<td>O(n<sup>log₂3</sup>) ≈ O(n<sup>1.585</sup>)</td>
+</tr>
+</tbody></table>
+<div class="note"><b>注　</b>快速乘 log₂3≈1.585，优于普通乘法的 O(n²)；Strassen 矩阵乘法同理把 O(n³) 降到 O(n<sup>log₂7</sup>)。</div>
+<h2 id="s34">8.4　生成函数</h2>
+<div class="def"><span class="tag">定义</span> 序列 {a<sub>k</sub>} 的生成函数
+</div>
+<pre class="formula">G(x) = Σ<sub>k=0</sub><sup>∞</sup> a<sub>k</sub> x<sup>k</sup></pre>
+<table><thead><tr>
+<th>序列</th>
+<th>生成函数</th>
+</tr></thead><tbody>
+<tr>
+<td>1,1,1,…</td>
+<td>1/(1−x)</td>
+</tr>
+<tr>
+<td>1,a,a²,…</td>
+<td>1/(1−ax)</td>
+</tr>
+<tr>
+<td>C(n,0),…,C(n,n)</td>
+<td>(1+x)<sup>n</sup></td>
+</tr>
+<tr>
+<td>C(n+r−1,r), r=0,1,…</td>
+<td>1/(1−x)<sup>n</sup></td>
+</tr>
+<tr>
+<td>1,1,1/2!,1/3!,…</td>
+<td>e<sup>x</sup></td>
+</tr>
+</tbody></table>
+<div class="thm"><span class="tag tag-t">定理 （扩展二项式定理）</span> |x|<1 时 (1+x)<sup>u</sup> = Σ<sub>k=0</sub><sup>∞</sup> C(u,k) x<sup>k</sup>，C(u,k)=u(u−1)…(u−k+1)/k!。</div>
+<div class="ex"><span class="tag tag-e">例题</span> 用生成函数求 n 元集合允许重复的 r-组合数。</div>
+<p class="sol"><b>解：</b>每元素因子 (1+x+x²+…)=1/(1−x)，n 个相乘：G(x)=1/(1−x)<sup>n</sup> = Σ<sub>r</sub> C(n+r−1,r) x<sup>r</sup>，故答案 C(n+r−1,r)。</p>
+<h2 id="s35">8.5–8.6　容斥原理与应用</h2>
+<pre class="formula">|A∪B| = |A|+|B| − |A∩B|<br>|A∪B∪C| = Σ|A<sub>i</sub>| − Σ|A<sub>i</sub>∩A<sub>j</sub>| + |A∩B∩C|<br>一般: |∪A<sub>i</sub>| = Σ|A<sub>i</sub>| − Σ|A<sub>i</sub>∩A<sub>j</sub>| + … + (−1)<sup>n+1</sup>|A<sub>1</sub>∩…∩A<sub>n</sub>|</pre>
+<div class="ex"><span class="tag tag-e">例题</span> 例1：1807 名新生，453 修 CS，567 修数学，299 两者都修。两门都不修的有几人？</div>
+<p class="sol"><b>解：</b>修至少一门 = 453+567−299 = 721，都不修 = 1807 − 721 = 1086。</p>
+<div class="ex"><span class="tag tag-e">例题</span> 例2：不超过 1000 且不被 5、6、8 整除的正整数有几个？</div>
+<p class="sol"><b>解：</b>A,B,C 为被 5/6/8 整除的集合：</p>
+<pre class="formula">|A|=200 |B|=166 |C|=125<br>|A∩B|=⌊1000/30⌋=33 |A∩C|=⌊1000/40⌋=25 |B∩C|=⌊1000/24⌋=41<br>|A∩B∩C|=⌊1000/120⌋=8<br>|A∪B∪C| = 200+166+125−33−25−41+8 = 400<br>答案 = 1000 − 400 = 600</pre>
+<div class="ex"><span class="tag tag-e">例题</span> 例3：26 字母的排列中，不含子串 fish、rat、bird 的有几个？</div>
+<p class="sol"><b>解：</b>U=26!；A/B/C 为含 fish(把4字母捆成1块→23!)、rat(24!)、bird(23!) 的排列。用容斥 |U|−|A∪B∪C|，其中交集把多个捆绑块一起计（注意 fish 与 rat 无公共字母可同时出现，bird 与 rat 共享 r 不能同时…按讲义逐项算）。</p>
+<h3>容斥应用：满射（onto）函数计数</h3>
+<pre class="formula">m 元集到 n 元集的满射数 = Σ<sub>k=0</sub><sup>n</sup> (−1)<sup>k</sup> C(n,k) (n−k)<sup>m</sup></pre>
+<p>应用：把 m 件不同工作分给 n 个人且每人至少一件；m 件玩具分给 n 个孩子每人至少一件。</p>
+<h3>错排（Derangement，帽子问题）</h3>
+<div class="def"><span class="tag">定义</span> 错排
+<div class="defbody">不留任何对象在原位置的排列。</div>
+</div>
+<pre class="formula">D<sub>n</sub> = n!( 1 − 1/1! + 1/2! − … + (−1)<sup>n</sup>/n! )<br>D<sub>3</sub>=2, D<sub>4</sub>=9, D<sub>5</sub>=44 ;  D<sub>n</sub> ≈ n!/e</pre>
+<h1 id="c9">第 9 章　关系</h1>
+<h2 id="s36">9.1　关系及其性质</h2>
+<p>A 上的关系 R ⊆ A×A。四条核心性质：</p>
+<table><thead><tr>
+<th>性质</th>
+<th>定义</th>
+<th>矩阵/图特征</th>
+</tr></thead><tbody>
+<tr>
+<td>自反</td>
+<td>∀a,(a,a)∈R</td>
+<td>对角线全 1；每点有自环</td>
+</tr>
+<tr>
+<td>对称</td>
+<td>(a,b)∈R⟹(b,a)∈R</td>
+<td>矩阵对称</td>
+</tr>
+<tr>
+<td>反对称</td>
+<td>(a,b),(b,a)∈R⟹a=b</td>
+<td>对称位置不同时为 1</td>
+</tr>
+<tr>
+<td>传递</td>
+<td>(a,b),(b,c)∈R⟹(a,c)∈R</td>
+<td>M<sub>R</sub>²≤M<sub>R</sub>（布尔）</td>
+</tr>
+</tbody></table>
+<div class="note"><b>注　</b>"对称"与"反对称"不互斥：仅含对角线元素的关系两者都满足。</div>
+<div class="ex"><span class="tag tag-e">例题</span> n 元集合上的关系，分别有多少个是 (1)自反 (2)对称 (3)反对称？</div>
+<p class="sol"><b>解：</b>A×A 有 n² 个有序对：</p>
+<pre class="formula">(1) 自反:   2<sup>n²−n</sup><br>(2) 对称:   2<sup>n(n+1)/2</sup><br>(3) 反对称: 2<sup>n</sup>·3<sup>(n²−n)/2</sup></pre>
+<h2 id="s37">9.3　关系的表示与运算</h2>
+<p>三种表示：有序对集合、0-1 关系矩阵、有向图。复合 R∘S 对应矩阵布尔积，逆 R<sup>-1</sup> 对应转置。</p>
+<h2 id="s38">9.4　闭包与 Warshall 算法</h2>
+<ul>
+<li><b>自反闭包</b> r(R)=R∪Δ；</li>
+<li><b>对称闭包</b> s(R)=R∪R<sup>-1</sup>；</li>
+<li><b>传递闭包</b> t(R)=R∪R²∪…∪R<sup>n</sup>。</li>
+</ul>
+<h3>Warshall 算法（求传递闭包，O(n³)）</h3>
+<p>思想：基于 0-1 矩阵 W<sub>0</sub>,…,W<sub>n</sub> 逐步允许更多"内部顶点"。</p>
+<pre class="formula">for k := 1 to n:<br>  for i := 1 to n:<br>    for j := 1 to n:<br>      w[i][j] := w[i][j] ∨ ( w[i][k] ∧ w[k][j] )</pre>
+<h2 id="s39">9.5　等价关系</h2>
+<div class="def"><span class="tag">定义</span> 等价关系
+<div class="defbody">同时满足 <b class="accent">自反 (reflexive)、对称 (symmetric)、传递 (transitive)</b>。例：相等、三角形相似、命题公式等价、模 m 同余。</div>
+</div>
+<ul>
+<li><b>等价类 [x]</b> = { y | (x,y)∈R }；</li>
+<li><b>代表元</b>：等价类中任取的一个元素。</li>
+</ul>
+<div class="thm"><span class="tag tag-t">定理 （核心对应）</span> A 上的等价关系与 A 的划分一一对应：等价类恰构成一个划分，反之亦然。</div>
+<div class="ex"><span class="tag tag-e">例题</span> 模 3 同余关系，求等价类。</div>
+<p class="sol"><b>解：</b>[0]={…,−3,0,3,6,…}，[1]={…,1,4,7,…}，[2]={…,2,5,8,…}——3 个等价类构成 ℤ 的划分。</p>
+<div class="ex"><span class="tag tag-e">例题</span> |A|=3，A 上有多少个不同的等价关系？</div>
+<p class="sol"><b>解：</b>= A 的划分数 = Bell 数 B<sub>3</sub> = 5（整体1 + "2+1"型3 + 三单点1）。</p>
+<h2 id="s40">9.6　偏序</h2>
+<div class="def"><span class="tag">定义</span> 偏序集 (poset)
+<div class="defbody">关系满足 <b class="accent">自反 (reflexive)、反对称 (antisymmetric)、传递 (transitive)</b>。典型：(ℤ,≤)、(ℤ⁺,|)、(P(S),⊆)。</div>
+</div>
+<ul>
+<li><b>全序/链</b>：任意两元素可比，如 (ℤ,≤)。</li>
+<li><b>良序集</b>：每个非空子集都有最小元，必为全序。</li>
+</ul>
+<h3>Hasse 图构造</h3>
+<ol>
+<li>有向图弧朝上</li>
+<li>去自环</li>
+<li>去传递冗余弧</li>
+<li>去箭头</li>
+</ol>
+<h3>极值元素与上下界</h3>
+<table><thead><tr>
+<th>术语</th>
+<th>定义</th>
+</tr></thead><tbody>
+<tr>
+<td>极大/极小元</td>
+<td>无更大/更小者（可多个）</td>
+</tr>
+<tr>
+<td>最大/最小元</td>
+<td>与所有元素可比且最大/最小（至多一个）</td>
+</tr>
+<tr>
+<td>上界/下界</td>
+<td>≥/≤ 子集 B 全部元素</td>
+</tr>
+<tr>
+<td>lub 上确界</td>
+<td>所有上界中最小的</td>
+</tr>
+<tr>
+<td>glb 下确界</td>
+<td>所有下界中最大的</td>
+</tr>
+</tbody></table>
+<div class="ex"><span class="tag tag-e">例题</span> 整除偏序下 A={2,3,6,12,24,36}，求各类元素与上下界。</div>
+<p class="sol"><b>解：</b></p>
+<pre class="formula">极大元 24,36 ; 极小元 2,3 ; 最大/最小元 无<br>B={2,3,6}: 上界 6,12,24,36; lub=6; glb 无</pre>
+<div class="note"><b>注　</b>极大/极小元只看"无更大/更小者"；最大/最小元要求与所有元素可比。上界 ≠ 最小上界。</div>
+<h3>格（Lattice）与拓扑排序</h3>
+<div class="def"><span class="tag">定义</span> 格
+<div class="defbody">任意两元素都有 lub 和 glb。链、(ℤ⁺,|)（lub=lcm,glb=gcd）、(P(S),⊆)（lub=∪,glb=∩）都是格。</div>
+</div>
+<p><b>拓扑排序</b>：从偏序构造相容全序（aRb⟹a≼b）。算法：反复取一个极小元输出并删去。可解任务排程问题。</p>
+<h1 id="c10">第 10 章　图</h1>
+<h2 id="s41">10.1–10.2　图模型、术语与特殊图</h2>
+<p>柯尼斯堡七桥问题是图论起点。图 G=(V,E)，分简单图、多重图、伪图（含自环）、有向图。</p>
+<div class="thm"><span class="tag tag-t">定理 1（握手定理）</span> Σ<sub>v</sub> deg(v) = 2e。推论：奇度顶点个数为偶数。有向图 Σdeg⁻=Σdeg⁺=|E|。</div>
+<table><thead><tr>
+<th>图</th>
+<th>记号</th>
+<th>边数/说明</th>
+</tr></thead><tbody>
+<tr>
+<td>完全图</td>
+<td>K<sub>n</sub></td>
+<td>C(n,2)=n(n−1)/2</td>
+</tr>
+<tr>
+<td>圈</td>
+<td>C<sub>n</sub></td>
+<td>n 条边</td>
+</tr>
+<tr>
+<td>轮</td>
+<td>W<sub>n</sub></td>
+<td>C<sub>n</sub> 加中心点</td>
+</tr>
+<tr>
+<td>n 立方体</td>
+<td>Q<sub>n</sub></td>
+<td>n 位二进制串，相邻=差 1 位</td>
+</tr>
+<tr>
+<td>完全二部图</td>
+<td>K<sub>m,n</sub></td>
+<td>mn 条边</td>
+</tr>
+</tbody></table>
+<div class="def"><span class="tag">定义</span> 二部图
+<div class="defbody">V 可分为 V<sub>1</sub>、V<sub>2</sub> 使每条边连接两部。判定：⟺ 可 2 着色 ⟺ 不含奇圈。</div>
+</div>
+<h2 id="s42">10.3　表示与同构</h2>
+<p><b>邻接矩阵</b>（无向图对称）、<b>关联矩阵</b>（行=顶点,列=边）。</p>
+<div class="def"><span class="tag">定义</span> 图同构
+<div class="defbody">存在双射 f:V<sub>1</sub>→V<sub>2</sub> 保持相邻关系。</div>
+</div>
+<p><b>判同构：</b>找一一对应使邻接矩阵一致；<b>判不同构（找不变量差异）：</b>顶点数、边数、度序列、是否含某长度的圈等。</p>
+<h3>例题（带图）：写出邻接矩阵与关联矩阵</h3><div class="ex"><span class="tag tag-e">例题</span> 给定下图（顶点序 a,b,c,d；边 e1–e5），写出邻接矩阵 A 与关联矩阵 M。</div><div style="text-align:center;margin:10px 0"><svg viewBox="0 0 600 360" style="width:100%;max-width:440px;font-family:'SF Mono',Consolas,monospace" xmlns="http://www.w3.org/2000/svg"><line x1="150" y1="70" x2="450" y2="70" stroke="#9fb3c2" stroke-width="2"/><line x1="450" y1="70" x2="450" y2="290" stroke="#9fb3c2" stroke-width="2"/><line x1="450" y1="290" x2="150" y2="290" stroke="#9fb3c2" stroke-width="2"/><line x1="150" y1="70" x2="150" y2="290" stroke="#9fb3c2" stroke-width="2"/><line x1="150" y1="70" x2="450" y2="290" stroke="#9fb3c2" stroke-width="2"/><g><rect x="288" y="59" width="25" height="22" rx="3" fill="#fff"/><text x="300" y="75" font-size="15" font-weight="bold" text-anchor="middle" fill="#5b6b78">e1</text></g><g><rect x="438" y="169" width="25" height="22" rx="3" fill="#fff"/><text x="450" y="185" font-size="15" font-weight="bold" text-anchor="middle" fill="#5b6b78">e2</text></g><g><rect x="288" y="279" width="25" height="22" rx="3" fill="#fff"/><text x="300" y="295" font-size="15" font-weight="bold" text-anchor="middle" fill="#5b6b78">e3</text></g><g><rect x="138" y="169" width="25" height="22" rx="3" fill="#fff"/><text x="150" y="185" font-size="15" font-weight="bold" text-anchor="middle" fill="#5b6b78">e4</text></g><g><rect x="288" y="169" width="25" height="22" rx="3" fill="#fff"/><text x="300" y="185" font-size="15" font-weight="bold" text-anchor="middle" fill="#5b6b78">e5</text></g><circle cx="150" cy="70" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="150" y="76" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">a</text><circle cx="450" cy="70" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="450" y="76" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">b</text><circle cx="450" cy="290" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="450" y="296" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">c</text><circle cx="150" cy="290" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="150" y="296" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">d</text></svg></div><p><b>邻接矩阵 A</b>（第 i 行 j 列 = 顶点 i、j 之间的边数；无向图对称，对角线为 0）：</p><pre class="formula">      a  b  c  d
+  a [ 0  1  1  1 ]
+  b [ 1  0  1  0 ]
+  c [ 1  1  0  1 ]
+  d [ 1  0  1  0 ]</pre><p><b>关联矩阵 M</b>（行 = 顶点，列 = 边；若顶点是该边端点则为 1）：边 e1={a,b}, e2={b,c}, e3={c,d}, e4={a,d}, e5={a,c}。</p><pre class="formula">      e1 e2 e3 e4 e5
+  a [ 1  0  0  1  1 ]
+  b [ 1  1  0  0  0 ]
+  c [ 0  1  1  0  1 ]
+  d [ 0  0  1  1  0 ]</pre><div class="note"><b>注　</b>邻接矩阵每行之和 = 该顶点的度；关联矩阵每列恰有两个 1（每条边两个端点），每行之和 = 该顶点的度。本图度数 a=3,b=2,c=3,d=2，验证握手定理 Σdeg=10=2·5 条边 ✓。</div>
+<h3>例题（带图）：判定两图是否同构</h3><div class="ex"><span class="tag tag-e">例题</span> 下面 G（正五边形）与 H（五角星）看起来很不一样，它们同构吗？</div><div style="text-align:center;margin:10px 0"><svg viewBox="0 0 650 345" style="width:100%;max-width:560px;font-family:'SF Mono',Consolas,monospace" xmlns="http://www.w3.org/2000/svg"><line x1="170" y1="70" x2="279" y2="150" stroke="#9fb3c2" stroke-width="2"/><line x1="279" y1="150" x2="238" y2="278" stroke="#9fb3c2" stroke-width="2"/><line x1="238" y1="278" x2="102" y2="278" stroke="#9fb3c2" stroke-width="2"/><line x1="102" y1="278" x2="61" y2="150" stroke="#9fb3c2" stroke-width="2"/><line x1="61" y1="150" x2="170" y2="70" stroke="#9fb3c2" stroke-width="2"/><line x1="480" y1="70" x2="548" y2="278" stroke="#9fb3c2" stroke-width="2"/><line x1="548" y1="278" x2="371" y2="150" stroke="#9fb3c2" stroke-width="2"/><line x1="371" y1="150" x2="589" y2="150" stroke="#9fb3c2" stroke-width="2"/><line x1="589" y1="150" x2="412" y2="278" stroke="#9fb3c2" stroke-width="2"/><line x1="412" y1="278" x2="480" y2="70" stroke="#9fb3c2" stroke-width="2"/><text x="170" y="320" font-size="17" font-weight="bold" text-anchor="middle" fill="#0B3D5C">G（五边形）</text><text x="480" y="320" font-size="17" font-weight="bold" text-anchor="middle" fill="#0B3D5C">H（五角星）</text><circle cx="170" cy="70" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="170" y="76" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">a</text><circle cx="279" cy="150" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="279" y="156" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">b</text><circle cx="238" cy="278" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="238" y="284" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">c</text><circle cx="102" cy="278" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="102" y="284" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">d</text><circle cx="61" cy="150" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="61" y="156" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">e</text><circle cx="480" cy="70" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="480" y="76" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">p</text><circle cx="589" cy="150" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="589" y="156" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">q</text><circle cx="548" cy="278" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="548" y="284" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">r</text><circle cx="412" cy="278" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="412" y="284" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">s</text><circle cx="371" cy="150" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="371" y="156" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">t</text></svg></div><p><b>第一步：核对不变量（invariants）。</b>不变量不同 ⟹ 一定不同构；都相同则<b>可能</b>同构，再找映射。</p><pre class="formula">          顶点数  边数  度序列
+G:          5      5    (2,2,2,2,2)
+H:          5      5    (2,2,2,2,2)   ← 完全一致</pre><p><b>第二步：找双射 f 并验证保持相邻关系。</b>两图本质都是 5-圈 C5。沿 H 的圈 p–r–t–q–s–p 对应 G 的圈 a–b–c–d–e–a：</p><pre class="formula">f:  a→p   b→r   c→t   d→q   e→s</pre><p class="sol"><b>验证每条 G 的边都映成 H 的边：</b></p><pre class="formula">a–b → p–r ✓   b–c → r–t ✓   c–d → t–q ✓
+d–e → q–s ✓   e–a → s–p ✓     (5 条边一一对应)</pre><p><b>结论：</b>存在保持相邻关系的双射 f，故 <b class="accent">G ≅ H（同构）</b>。"画法不同"不影响同构——同构只看顶点间的邻接结构。</p><div class="note"><b>判"不同构"更快　</b>只要找到一个不变量不同即可，常用：顶点数、边数、度序列、是否含某长度的圈、连通分支数、互补图等。例如一个图有三角形（长度3的圈）而另一个没有，就一定不同构。</div>
+<h2 id="s43">10.4　连通性（详解）</h2><h3>1. 通路与回路（Path / Circuit）</h3><div class="def"><span class="tag">定义</span> 通路、回路、简单通路<div class="defbody">长度 n 的<b>通路</b>是顶点序列 v_0,v_1,…,v_n，其中 {v_0,v_1},…,{v_{n-1},v_n} 都是边。若起点=终点（长度&gt;0）则为<b>回路（circuit/cycle）</b>；若不重复经过同一条边则为<b>简单通路（simple path）</b>。有向图把无序边 {·} 换成有序边 (·)。</div></div><div class="note"><b>六度分隔　</b>在"熟人关系图"中两人之间有通路即可经熟人链相连——社会学猜想几乎任意两人都能由不超过六个人的链相连（《Six Degrees of Separation》）。</div><h3>2. 用邻接矩阵计数通路</h3><div class="thm"><span class="tag tag-t">定理 2</span> 从 v_i 到 v_j 长度为 r 的不同通路数 = A^{r} 的 (i,j) 元，A 为邻接矩阵（<b>普通矩阵幂，非布尔积</b>）。</div><div class="ex"><span class="tag tag-e">例题</span> 用 §10.3 那张图（边 {a,b},{b,c},{c,d},{a,d},{a,c}），求 a 到各点长度 2 的通路数。</div><p class="sol"><b>解：</b>邻接矩阵 A 与其平方 A²（顺序 a,b,c,d）：</p><pre class="formula">      a b c d            a b c d
+A = a[0 1 1 1]   A² = a[3 1 2 1]
+    b[1 0 1 0]        b[1 2 1 2]
+    c[1 1 0 1]        c[2 1 3 1]
+    d[1 0 1 0]        d[1 2 1 2]</pre><p>读 A² 第 a 行：到 a 有 3 条（a-b-a, a-c-a, a-d-a）、到 c 有 <b>2</b> 条（a-b-c, a-d-c）、到 b、d 各 1 条。其中 A²[a][c]=2 即"a 到 c 长度 2 的通路数"。</p><h3>3. 无向图的连通性</h3><div class="def"><span class="tag">定义</span> 连通图与连通分支<div class="defbody"><b>连通图</b>：任意两顶点间都有通路。<b>连通分支（connected component）</b>：图的极大连通子图（不连通的图由若干分支组成）。</div></div><div class="def"><span class="tag">定义</span> 割点与割边（桥）<div class="defbody"><b>割点（cut vertex / 关节点 articulation point）</b>：删去它（及其关联边）后连通分支数增多。<b>割边（cut edge / 桥 bridge）</b>：删去它后连通分支数增多。</div></div><div style="text-align:center;margin:10px 0"><svg viewBox="0 0 620 340" style="width:100%;max-width:470px;font-family:'SF Mono',Consolas,monospace" xmlns="http://www.w3.org/2000/svg"><line x1="80" y1="90" x2="80" y2="250" stroke="#9fb3c2" stroke-width="2"/><line x1="80" y1="250" x2="230" y2="170" stroke="#9fb3c2" stroke-width="2"/><line x1="230" y1="170" x2="80" y2="90" stroke="#9fb3c2" stroke-width="2"/><line x1="230" y1="170" x2="390" y2="170" stroke="#B85042" stroke-width="4"/><line x1="390" y1="170" x2="540" y2="90" stroke="#9fb3c2" stroke-width="2"/><line x1="390" y1="170" x2="540" y2="250" stroke="#9fb3c2" stroke-width="2"/><line x1="540" y1="90" x2="540" y2="250" stroke="#9fb3c2" stroke-width="2"/><circle cx="80" cy="90" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="80" y="96" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">a</text><circle cx="80" cy="250" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="80" y="256" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">b</text><circle cx="230" cy="170" r="22" fill="#E8A13A" stroke="#b9791f" stroke-width="2"/><text x="230" y="176" font-size="18" font-weight="bold" text-anchor="middle" fill="#fff">c</text><circle cx="390" cy="170" r="22" fill="#E8A13A" stroke="#b9791f" stroke-width="2"/><text x="390" y="176" font-size="18" font-weight="bold" text-anchor="middle" fill="#fff">d</text><circle cx="540" cy="90" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="540" y="96" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">e</text><circle cx="540" cy="250" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="540" y="256" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">f</text></svg></div><p>上图是两个三角形由一条边相连：<b class="accent">c、d 是割点</b>（删去 c 则 {a,b} 与右半分离），<b class="accent">红色边 c–d 是桥</b>（删去它整图裂成两个三角形）。三角形内部的边都不是桥（删一条仍连通）。星形图的中心是割点、每条边都是桥。</p><div class="note"><b>点连通度 κ(G) / 边连通度 λ(G)　</b>使图不连通（或只剩 1 点）所需删除的最少顶点数 / 最少边数，衡量网络的"健壮性"。有桥 ⟺ λ(G)=1；有割点 ⟺ κ(G)=1。</div><h3>4. 有向图的连通性</h3><div class="def"><span class="tag">定义</span> 强连通与弱连通<div class="defbody"><b>强连通（strongly connected）</b>：任意两点 a、b 间既有 a→b 又有 b→a 的有向通路。<b>弱连通（weakly connected）</b>：把方向去掉后的底图连通。强连通 ⟹ 弱连通。</div></div><div style="text-align:center;margin:10px 0"><svg viewBox="0 0 640 310" style="width:100%;max-width:500px;font-family:'SF Mono',Consolas,monospace" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,3 L0,6 Z" fill="#10618C"/></marker></defs><line x1="117" y1="85" x2="189" y2="85" stroke="#9fb3c2" stroke-width="2" marker-end="url(#ah)"/><line x1="205" y1="105" x2="166" y2="187" stroke="#9fb3c2" stroke-width="2" marker-end="url(#ah)"/><line x1="145" y1="190" x2="106" y2="108" stroke="#9fb3c2" stroke-width="2" marker-end="url(#ah)"/><line x1="437" y1="85" x2="509" y2="85" stroke="#9fb3c2" stroke-width="2" marker-end="url(#ah)"/><line x1="525" y1="105" x2="486" y2="187" stroke="#9fb3c2" stroke-width="2" marker-end="url(#ah)"/><line x1="425" y1="105" x2="464" y2="187" stroke="#9fb3c2" stroke-width="2" marker-end="url(#ah)"/><text x="155" y="285" font-size="15" font-weight="bold" text-anchor="middle" fill="#0B3D5C">强连通（互达）</text><text x="475" y="285" font-size="15" font-weight="bold" text-anchor="middle" fill="#0B3D5C">弱连通（r 回不到 p）</text><circle cx="95" cy="85" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="95" y="91" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">a</text><circle cx="215" cy="85" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="215" y="91" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">b</text><circle cx="155" cy="210" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="155" y="216" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">c</text><circle cx="415" cy="85" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="415" y="91" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">p</text><circle cx="535" cy="85" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="535" y="91" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">q</text><circle cx="475" cy="210" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="475" y="216" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">r</text></svg></div><p>左图 a→b→c→a 成环，任意两点互达 → <b>强连通</b>；右图 p→q→r 与 p→r 都"单向向前"，r 无法回到 p → 只是 <b>弱连通</b>（底图连通但非强连通）。</p><p><b>强连通分支（strong components）：</b>有向图中极大的强连通子图。把每个强分支缩成一点，可得一个无环的"凝聚图"。</p><h3>5. 通路作为同构不变量</h3><p>同构必须保持"通路结构"，故<b>含某长度的回路数、连通分支数、各顶点能到达的点数</b>等都是判定同构的不变量——若两图在这些量上不同，则一定不同构。</p>
+<h2 id="s44">10.5　欧拉与哈密顿路径</h2>
+<table><thead><tr>
+<th>对象</th>
+<th>存在条件（连通图）</th>
+</tr></thead><tbody>
+<tr>
+<td>欧拉回路（遍历每边一次回到起点）</td>
+<td>每个顶点度数为偶</td>
+</tr>
+<tr>
+<td>欧拉路径（非回路）</td>
+<td>恰好两个奇度顶点</td>
+</tr>
+</tbody></table>
+<div class="def"><span class="tag">定义</span> 哈密顿回路
+<div class="defbody">经过每个顶点恰好一次并回到起点的圈。</div>
+</div>
+<div class="thm"><span class="tag tag-t">定理 3（Dirac）</span> n≥3，若每个顶点度 ≥ n/2，则有哈密顿回路。</div>
+<div class="thm"><span class="tag tag-t">定理 4（Ore）</span> n≥3，若每对不相邻顶点 u,v 有 deg(u)+deg(v)≥n，则有哈密顿回路。</div>
+<div class="note"><b>注　</b>Dirac、Ore 都是充分非必要条件。必要条件：对任意非空 S，G−S 的连通分支数 ≤ |S|。</div>
+<h3>例题（带图）：判定并求欧拉回路 / 哈密顿回路</h3><div class="ex"><span class="tag tag-e">例题</span> 下图（两个三角形共享顶点 c）是否有欧拉回路？是否有哈密顿回路？</div><div style="text-align:center;margin:10px 0"><svg viewBox="0 0 620 380" style="width:100%;max-width:420px;font-family:'SF Mono',Consolas,monospace" xmlns="http://www.w3.org/2000/svg"><line x1="120" y1="90" x2="120" y2="290" stroke="#9fb3c2" stroke-width="2"/><line x1="120" y1="90" x2="310" y2="190" stroke="#9fb3c2" stroke-width="2"/><line x1="120" y1="290" x2="310" y2="190" stroke="#9fb3c2" stroke-width="2"/><line x1="310" y1="190" x2="500" y2="90" stroke="#9fb3c2" stroke-width="2"/><line x1="310" y1="190" x2="500" y2="290" stroke="#9fb3c2" stroke-width="2"/><line x1="500" y1="90" x2="500" y2="290" stroke="#9fb3c2" stroke-width="2"/><circle cx="120" cy="90" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="120" y="96" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">a</text><circle cx="120" cy="290" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="120" y="296" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">b</text><circle cx="310" cy="190" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="310" y="196" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">c</text><circle cx="500" cy="90" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="500" y="96" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">d</text><circle cx="500" cy="290" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="500" y="296" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">e</text></svg></div><p><b>① 欧拉回路（遍历每条边一次）：</b>先看各顶点度数 deg(a)=2, deg(b)=2, deg(c)=4, deg(d)=2, deg(e)=2，<b>全为偶数</b>且图连通 → <b class="accent">存在欧拉回路</b>。</p><p class="sol"><b>求法（Fleury / Hierholzer 思想：不走"桥"，走完一圈再补）：</b>一条欧拉回路为</p><pre class="formula">a → b → c → d → e → c → a</pre><p>逐边检查：{a,b},{b,c},{c,d},{d,e},{e,c},{c,a} 恰好 6 条边各用一次 ✓。</p><p><b>② 哈密顿回路（遍历每个顶点一次）：</b><b class="accent">不存在</b>。</p><p class="sol"><b>理由：</b>c 是唯一连接左右两个三角形的"咽喉"。任何经过全部 5 点的圈都必须两次进出 c（一次去左三角 a,b，一次去右三角 d,e），即 c 要被访问两次——违反"每个顶点恰好一次"。故无哈密顿回路。</p><div class="note"><b>对比记忆　</b>欧拉看<b>边</b>（度数奇偶）：连通图有欧拉回路 ⟺ 所有顶点偶度；有欧拉路径（非回路）⟺ 恰两个奇度顶点。哈密顿看<b>点</b>，无简单充要判据，只有 Dirac/Ore 充分条件与"G−S 分支数 ≤ |S|"必要条件。本图正是"有欧拉回路但无哈密顿回路"的典型。</div>
+<h2 id="s45">10.6　最短路：Dijkstra 算法</h2>
+<div class="def"><span class="tag">定义</span> Dijkstra（1959）
+<div class="defbody">带正权图求单源最短路的迭代算法。</div>
+</div>
+<p>每轮把当前距离标号最小的未确定顶点"固定"，并松弛其邻边：L<sub>k</sub>(v) = min(L<sub>k−1</sub>(v), L<sub>k−1</sub>(u)+w(u,v))，直到目标 z 被固定。复杂度 O(n²)（或用堆 O(e log n)）。</p>
+<div class="ex"><span class="tag tag-e">例题（带图）</span> 求下面加权图中 a 到 z 的最短路（红色为最终最短路）。</div>
+<div style="text-align:center;margin:10px 0">
+<svg viewBox="0 0 800 380" style="width:100%;max-width:680px;font-family:'SF Mono',Consolas,monospace" xmlns="http://www.w3.org/2000/svg">
+  <!-- non-path edges (gray) -->
+  <g stroke="#9fb3c2" stroke-width="2">
+    <line x1="90" y1="190" x2="290" y2="90"/>   <!-- a-b 4 -->
+    <line x1="290" y1="290" x2="540" y2="90"/>  <!-- c-d 8 -->
+    <line x1="290" y1="290" x2="540" y2="290"/> <!-- c-e 10 -->
+    <line x1="540" y1="90" x2="710" y2="190"/>  <!-- d-z 6 -->
+  </g>
+  <!-- shortest-path edges (accent) -->
+  <g stroke="#B85042" stroke-width="4">
+    <line x1="90" y1="190" x2="290" y2="290"/>  <!-- a-c 2 -->
+    <line x1="290" y1="290" x2="290" y2="90"/>  <!-- c-b 1 -->
+    <line x1="290" y1="90" x2="540" y2="90"/>   <!-- b-d 5 -->
+    <line x1="540" y1="90" x2="540" y2="290"/>  <!-- d-e 2 -->
+    <line x1="540" y1="290" x2="710" y2="190"/> <!-- e-z 3 -->
+  </g>
+  <!-- weight labels (white bg box) -->
+  <g font-size="16" font-weight="bold" text-anchor="middle">
+    <g><rect x="180" y="128" width="22" height="22" rx="3" fill="#fff"/><text x="191" y="144" fill="#5b6b78">4</text></g>
+    <g><rect x="180" y="228" width="22" height="22" rx="3" fill="#fff"/><text x="191" y="244" fill="#B85042">2</text></g>
+    <g><rect x="279" y="178" width="22" height="22" rx="3" fill="#fff"/><text x="290" y="194" fill="#B85042">1</text></g>
+    <g><rect x="404" y="78" width="22" height="22" rx="3" fill="#fff"/><text x="415" y="94" fill="#B85042">5</text></g>
+    <g><rect x="404" y="178" width="22" height="22" rx="3" fill="#fff"/><text x="415" y="194" fill="#5b6b78">8</text></g>
+    <g><rect x="398" y="278" width="34" height="22" rx="3" fill="#fff"/><text x="415" y="294" fill="#5b6b78">10</text></g>
+    <g><rect x="529" y="178" width="22" height="22" rx="3" fill="#fff"/><text x="540" y="194" fill="#B85042">2</text></g>
+    <g><rect x="614" y="128" width="22" height="22" rx="3" fill="#fff"/><text x="625" y="144" fill="#5b6b78">6</text></g>
+    <g><rect x="614" y="228" width="22" height="22" rx="3" fill="#fff"/><text x="625" y="244" fill="#B85042">3</text></g>
+  </g>
+  <!-- vertices -->
+  <g>
+    <circle cx="90" cy="190" r="22" fill="#0B3D5C" stroke="#0B3D5C"/>
+    <circle cx="290" cy="90" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/>
+    <circle cx="290" cy="290" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/>
+    <circle cx="540" cy="90" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/>
+    <circle cx="540" cy="290" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/>
+    <circle cx="710" cy="190" r="22" fill="#B85042" stroke="#B85042"/>
+  </g>
+  <g font-size="19" font-weight="bold" text-anchor="middle">
+    <text x="90" y="197" fill="#fff">a</text>
+    <text x="290" y="97" fill="#10618C">b</text>
+    <text x="290" y="297" fill="#10618C">c</text>
+    <text x="540" y="97" fill="#10618C">d</text>
+    <text x="540" y="297" fill="#10618C">e</text>
+    <text x="710" y="197" fill="#fff">z</text>
+  </g>
+</svg>
+</div>
+<p><b>边权：</b>a–b=4, a–c=2, b–c=1, b–d=5, c–d=8, c–e=10, d–e=2, d–z=6, e–z=3。从源点 a 出发，每轮选未确定顶点中标号最小者并入集合 S（加粗），再松弛其邻边。</p>
+<table><thead><tr><th>轮次</th><th>并入 S 的顶点</th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th><th>z</th></tr></thead><tbody>
+<tr><td>初始</td><td>—</td><td><b>0</b></td><td>∞</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td></tr>
+<tr><td>1</td><td>a (0)</td><td>—</td><td>4</td><td><b>2</b></td><td>∞</td><td>∞</td><td>∞</td></tr>
+<tr><td>2</td><td>c (2)</td><td>—</td><td><b>3</b><br>(2+1)</td><td>—</td><td>10<br>(2+8)</td><td>12<br>(2+10)</td><td>∞</td></tr>
+<tr><td>3</td><td>b (3)</td><td>—</td><td>—</td><td>—</td><td><b>8</b><br>(3+5)</td><td>12</td><td>∞</td></tr>
+<tr><td>4</td><td>d (8)</td><td>—</td><td>—</td><td>—</td><td>—</td><td><b>10</b><br>(8+2)</td><td>14<br>(8+6)</td></tr>
+<tr><td>5</td><td>e (10)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td><b>13</b><br>(10+3)</td></tr>
+<tr><td>6</td><td>z (13)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table>
+<p class="sol"><b>解：</b>每格"加粗"是该顶点被永久固定的最短距离，括号是松弛来源。逐轮过程：</p>
+<ol>
+<li>固定 a=0，更新邻居 b=4、c=2；</li>
+<li>未定中最小是 c=2 → 固定 c，松弛得 b=min(4,2+1)=<b>3</b>、d=10、e=12；</li>
+<li>最小是 b=3 → 固定 b，松弛得 d=min(10,3+5)=<b>8</b>；</li>
+<li>最小是 d=8 → 固定 d，松弛得 e=min(12,8+2)=<b>10</b>、z=14；</li>
+<li>最小是 e=10 → 固定 e，松弛得 z=min(14,10+3)=<b>13</b>；</li>
+<li>固定 z=13，算法结束。</li>
+</ol>
+<p><b>结论：</b>a 到 z 的最短距离 = <b>13</b>。沿固定来源回溯得最短路 <b>a → c → b → d → e → z</b>（2+1+5+2+3 = 13），即图中红色路径。</p>
+<div class="note"><b>注　</b>Dijkstra 每轮"贪心"地固定当前最近顶点，正确性依赖<b>所有边权非负</b>；若有负权边需改用 Bellman–Ford。</div>
+<h2 id="s46">10.7　平面图</h2>
+<div class="thm"><span class="tag tag-t">定理 1（欧拉公式）</span> 连通平面简单图：r = e − v + 2（r 为区域数，含外区域）。</div>
+<p><b>推论（判非平面）：</b>v≥3 时 e ≤ 3v−6；无三角形时 e ≤ 2v−4。K<sub>5</sub>、K<sub>3,3</sub> 非平面（Kuratowski 定理：图平面 ⟺ 不含 K<sub>5</sub> 或 K<sub>3,3</sub> 的剖分）。</p>
+<h3>例题（带图）：验证欧拉公式 r = e − v + 2</h3><div class="ex"><span class="tag tag-e">例题</span> 把 K4（4 个顶点两两相连）画成无边交叉的平面图，数出区域并验证欧拉公式。</div><div style="text-align:center;margin:10px 0"><svg viewBox="0 0 600 330" style="width:100%;max-width:420px;font-family:'SF Mono',Consolas,monospace" xmlns="http://www.w3.org/2000/svg"><line x1="300" y1="60" x2="180" y2="255" stroke="#9fb3c2" stroke-width="2"/><line x1="300" y1="60" x2="420" y2="255" stroke="#9fb3c2" stroke-width="2"/><line x1="180" y1="255" x2="420" y2="255" stroke="#9fb3c2" stroke-width="2"/><line x1="300" y1="60" x2="300" y2="185" stroke="#9fb3c2" stroke-width="2"/><line x1="180" y1="255" x2="300" y2="185" stroke="#9fb3c2" stroke-width="2"/><line x1="420" y1="255" x2="300" y2="185" stroke="#9fb3c2" stroke-width="2"/><g font-size="15" font-style="italic" fill="#B85042" text-anchor="middle"><text x="258" y="150">R1</text><text x="342" y="150">R2</text><text x="300" y="232">R3</text><text x="135" y="95">R4 (外部)</text></g><circle cx="300" cy="60" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="300" y="66" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">a</text><circle cx="180" cy="255" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="180" y="261" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">b</text><circle cx="420" cy="255" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="420" y="261" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">c</text><circle cx="300" cy="185" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="300" y="191" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">d</text></svg></div><p>这是 K4 的一种<b>平面表示</b>（外三角 a,b,c + 中心 d 连向三角）。数一数：</p><pre class="formula">顶点 v = 4
+边   e = 6   ({a,b},{a,c},{b,c},{a,d},{b,d},{c,d})
+区域 r = 4   (3 个内三角 R1,R2,R3 + 1 个外部 R4)</pre><p class="sol"><b>验证：</b>r = e − v + 2 = 6 − 4 + 2 = <b>4</b> ✓，与数出的区域数一致。</p><p><b>用欧拉公式的推论判"非平面"：</b>连通简单平面图（v≥3）必满足 <b>e ≤ 3v − 6</b>；无三角形时 <b>e ≤ 2v − 4</b>。</p><pre class="formula">K5 : v=5, e=10 ;  3v−6 = 9 < 10  ⟹  K5 非平面
+K3,3: v=6, e=9, 无三角形 ; 2v−4 = 8 < 9 ⟹ K3,3 非平面</pre><div class="note"><b>Kuratowski 定理　</b>一个图是平面图 ⟺ 它不含 K5 或 K3,3 的"剖分"（把边细分后得到的子图）。K5、K3,3 是非平面性的两个"最小元凶"。</div>
+<h2 id="s47">10.8　图着色</h2>
+<div class="def"><span class="tag">定义</span> 色数 χ(G)
+<div class="defbody">使相邻顶点不同色的最少颜色数。</div>
+</div>
+<div class="thm"><span class="tag tag-t">定理 （四色定理）</span> 任何平面图 χ(G) ≤ 4。</div>
+<div class="note"><b>注　</b>二部图 χ=2；K<sub>n</sub> 的 χ=n；圈 C<sub>n</sub>：n 偶 χ=2，n 奇 χ=3。应用：考试排期、寄存器分配、频率分配。</div>
+<h3>例题（带图）：求色数 χ(G)</h3><div class="ex"><span class="tag tag-e">例题</span> 给下图正常着色（相邻顶点不同色），求最少颜色数 χ(G)。</div><div style="text-align:center;margin:10px 0"><svg viewBox="0 0 620 375" style="width:100%;max-width:470px;font-family:'SF Mono',Consolas,monospace" xmlns="http://www.w3.org/2000/svg"><line x1="300" y1="55" x2="200" y2="165" stroke="#9fb3c2" stroke-width="2"/><line x1="300" y1="55" x2="400" y2="165" stroke="#9fb3c2" stroke-width="2"/><line x1="200" y1="165" x2="400" y2="165" stroke="#9fb3c2" stroke-width="2"/><line x1="200" y1="165" x2="200" y2="330" stroke="#9fb3c2" stroke-width="2"/><line x1="400" y1="165" x2="400" y2="330" stroke="#9fb3c2" stroke-width="2"/><line x1="200" y1="330" x2="400" y2="330" stroke="#9fb3c2" stroke-width="2"/><g font-size="14" text-anchor="start"><circle cx="500" cy="70" r="11" fill="#10618C"/><text x="518" y="75" fill="#333">颜色1</text><circle cx="500" cy="105" r="11" fill="#B85042"/><text x="518" y="110" fill="#333">颜色2</text><circle cx="500" cy="140" r="11" fill="#2C8C5A"/><text x="518" y="145" fill="#333">颜色3</text></g><circle cx="300" cy="55" r="22" fill="#10618C" stroke="#0B3D5C" stroke-width="2"/><text x="300" y="61" font-size="18" font-weight="bold" text-anchor="middle" fill="#fff">a</text><circle cx="200" cy="165" r="22" fill="#B85042" stroke="#8a3a2f" stroke-width="2"/><text x="200" y="171" font-size="18" font-weight="bold" text-anchor="middle" fill="#fff">b</text><circle cx="400" cy="165" r="22" fill="#2C8C5A" stroke="#1f6b42" stroke-width="2"/><text x="400" y="171" font-size="18" font-weight="bold" text-anchor="middle" fill="#fff">c</text><circle cx="200" cy="330" r="22" fill="#10618C" stroke="#0B3D5C" stroke-width="2"/><text x="200" y="336" font-size="18" font-weight="bold" text-anchor="middle" fill="#fff">d</text><circle cx="400" cy="330" r="22" fill="#B85042" stroke="#8a3a2f" stroke-width="2"/><text x="400" y="336" font-size="18" font-weight="bold" text-anchor="middle" fill="#fff">e</text></svg></div><p><b>第一步：求下界。</b>顶点 a、b、c 两两相邻构成<b>三角形（3-团）</b>，三个互相相邻的点必须用 3 种不同颜色 ⟹ <b>χ ≥ 3</b>。</p><p><b>第二步：给出一个 3-着色（贪心法，按 a,b,c,d,e 顺序选最小可用色）。</b></p><table><thead><tr><th>顶点</th><th>已用相邻色</th><th>选色</th></tr></thead><tbody><tr><td>a</td><td>—</td><td>1（蓝）</td></tr><tr><td>b</td><td>a=1</td><td>2（红）</td></tr><tr><td>c</td><td>a=1, b=2</td><td>3（绿）</td></tr><tr><td>d</td><td>b=2</td><td>1（蓝）</td></tr><tr><td>e</td><td>c=3, d=1</td><td>2（红）</td></tr></tbody></table><p class="sol"><b>结论：</b>用 3 种颜色已成功着色（即图中配色），又因三角形使 χ≥3，故 <b class="accent">χ(G) = 3</b>。（上界 3 = 下界 3，确定为 3。）</p><div class="note"><b>常用结论　</b>二部图 χ=2（⟺ 无奇圈）；完全图 K_n 的 χ=n；圈 C_n：n 偶 χ=2、n 奇 χ=3；任何平面图 χ≤4（四色定理）。求 χ 的通法：先用"最大团 / 奇圈"估下界，再构造一个着色给出上界，两者相等即得 χ。应用：考试排期、寄存器分配、地图/频率分配。</div>
+<h1 id="c11">第 11 章　树</h1>
+<h2 id="s48">11.1　树的概念与性质</h2>
+<p>树 = 连通且无简单回路的无向图。有根树指定根，边自然定向。</p>
+<div class="def"><span class="tag">定义</span> m 元树
+<div class="defbody">每个内部顶点至多 m 个子节点（m=2 即二叉树）；恰好 m 个的称正则 m 元树。</div>
+</div>
+<div class="thm"><span class="tag tag-t">定理 2</span> n 个顶点的树有 n−1 条边。</div>
+<div class="thm"><span class="tag tag-t">定理 3</span> 有 i 个内部顶点的正则 m 元树有 n = mi+1 个顶点。</div>
+<pre class="formula">正则 m 元树各量关系:<br>已知 i 个内部 → n=mi+1, 叶子 l=(m−1)i+1<br>已知 l 个叶子 → n=(ml−1)/(m−1), 内部 i=(l−1)/(m−1)</pre>
+<ul>
+<li><b>层 level(v)</b>：根到 v 的路径长（根为 0）；<b>高度</b>=最大层。</li>
+<li><b>平衡</b>：所有叶子都在第 h 或 h−1 层。</li>
+</ul>
+<div class="thm"><span class="tag tag-t">定理 5</span> 高度 h 的 m 元树至多 m<sup>h</sup> 个叶子 ⟹ h ≥ ⌈log<sub>m</sub> l⌉（正则且平衡时取等）。</div>
+<h2 id="s49">11.2　前缀码与 Huffman 编码</h2>
+<div class="def"><span class="tag">定义</span> 前缀码
+<div class="defbody">没有任何字符的编码是另一字符编码的前缀，可无歧义解码（用二叉树表示，左0右1，字符在叶子）。</div>
+</div>
+<h3>Huffman 算法</h3>
+<ol>
+<li>每个字符作带权（频率）叶子</li>
+<li>反复取最小两个合并（权相加）</li>
+<li>直到只剩根；左右标 0/1，叶子路径即编码</li>
+</ol>
+<div class="ex"><span class="tag tag-e">例题</span> 频率 A:.08 B:.10 C:.12 D:.15 E:.20 F:.35，求 Huffman 编码与平均码长。</div>
+<p class="sol"><b>解：</b>反复合并最小两个：.08+.10=.18 → .12+.15=.27 → .18+.20=.38 → .27+.35=.62 → .38+.62=1.00。平均码长 = Σ(频率×码长) ≈ 2.45 比特/字符。</p>
+<div class="note"><b>注　</b>Huffman 是最优前缀码——平均码长最短，频率越高编码越短。</div>
+<h2 id="s50">11.3　树的遍历</h2>
+<table><thead><tr>
+<th>遍历</th>
+<th>顺序</th>
+<th>记忆</th>
+</tr></thead><tbody>
+<tr>
+<td>前序 Preorder</td>
+<td>根→左→右</td>
+<td>中左右</td>
+</tr>
+<tr>
+<td>中序 Inorder</td>
+<td>左→根→右</td>
+<td>左中右</td>
+</tr>
+<tr>
+<td>后序 Postorder</td>
+<td>左→右→根</td>
+<td>左右中</td>
+</tr>
+</tbody></table>
+<div class="ex"><span class="tag tag-e">例题</span> 对有根树（根 a，子树 b(d)、c(e(g),f(h,i))）写出三种遍历。</div>
+<pre class="formula">前序: a,b,d,c,e,g,f,h,i<br>中序: d,b,a,e,g,c,h,f,i<br>后序: d,b,g,e,h,i,f,c,a</pre>
+<h3>表达式的三种表示</h3>
+<table><thead><tr>
+<th>记法</th>
+<th>由哪种遍历</th>
+<th>别名</th>
+</tr></thead><tbody>
+<tr>
+<td>中缀 Infix</td>
+<td>中序（需括号）</td>
+<td>常用写法</td>
+</tr>
+<tr>
+<td>前缀 Prefix</td>
+<td>前序</td>
+<td>波兰式</td>
+</tr>
+<tr>
+<td>后缀 Postfix</td>
+<td>后序</td>
+<td>逆波兰 RPN</td>
+</tr>
+</tbody></table>
+<div class="note"><b>注　</b>前/后缀式无需括号即可无歧义求值，栈式计算器用后缀式。</div>
+<h3>例题（带图）：二叉树的前/中/后序遍历</h3><div class="ex"><span class="tag tag-e">例题</span> 写出下面有序二叉树的前序、中序、后序遍历。</div><div style="text-align:center;margin:10px 0"><svg viewBox="0 0 610 320" style="width:100%;max-width:460px;font-family:'SF Mono',Consolas,monospace" xmlns="http://www.w3.org/2000/svg"><line x1="300" y1="55" x2="165" y2="155" stroke="#9fb3c2" stroke-width="2"/><line x1="300" y1="55" x2="440" y2="155" stroke="#9fb3c2" stroke-width="2"/><line x1="165" y1="155" x2="95" y2="260" stroke="#9fb3c2" stroke-width="2"/><line x1="165" y1="155" x2="235" y2="260" stroke="#9fb3c2" stroke-width="2"/><line x1="440" y1="155" x2="370" y2="260" stroke="#9fb3c2" stroke-width="2"/><line x1="440" y1="155" x2="510" y2="260" stroke="#9fb3c2" stroke-width="2"/><circle cx="300" cy="55" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="300" y="61" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">a</text><circle cx="165" cy="155" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="165" y="161" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">b</text><circle cx="440" cy="155" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="440" y="161" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">c</text><circle cx="95" cy="260" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="95" y="266" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">d</text><circle cx="235" cy="260" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="235" y="266" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">e</text><circle cx="370" cy="260" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="370" y="266" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">f</text><circle cx="510" cy="260" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="510" y="266" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">g</text></svg></div><p>结构：根 a；a 的左子 b（左 d、右 e）、右子 c（左 f、右 g）。三种遍历递归定义：</p><table><thead><tr><th>遍历</th><th>访问顺序</th><th>结果</th></tr></thead><tbody><tr><td>前序 Preorder</td><td>根 → 左 → 右</td><td><b>a, b, d, e, c, f, g</b></td></tr><tr><td>中序 Inorder</td><td>左 → 根 → 右</td><td><b>d, b, e, a, f, c, g</b></td></tr><tr><td>后序 Postorder</td><td>左 → 右 → 根</td><td><b>d, e, b, f, g, c, a</b></td></tr></tbody></table><p class="sol"><b>前序推导：</b>访问 a → 进入左子树 b：访问 b → b 的左 d（叶，访问 d）→ b 的右 e（叶，访问 e）→ 回到 a 的右子树 c：访问 c → f → g。得 a,b,d,e,c,f,g。其余两种同理交换"根"的位置即可。</p><div class="note"><b>口诀　</b>"根"在<b>前/中/后</b>就是前序/中序/后序；左永远在右之前。后序遍历最后一个一定是根，前序第一个一定是根——常用来重建二叉树。</div>
+<h2 id="s51">11.4　生成树</h2>
+<div class="def"><span class="tag">定义</span> 生成树
+<div class="defbody">连通图的一个子图，是含全部顶点的树（n 顶点、n−1 边）。</div>
+</div>
+<div class="thm"><span class="tag tag-t">定理 1</span> 简单图连通 ⟺ 有生成树。</div>
+<p>构造：<b>删边法</b>（从回路删边）；<b>加边法</b>——深度优先搜索 DFS、广度优先搜索 BFS。</p>
+<div class="ex"><span class="tag tag-e">例题</span> 用 DFS 求生成树（讲义例2）。</div>
+<p class="sol"><b>解：</b>从起点出发尽量深入、走不通再回溯，沿途的树边构成生成树。</p>
+<h3>例题（带图）：DFS 与 BFS 生成树</h3><div class="ex"><span class="tag tag-e">例题</span> 对下图（顶点按字母序），分别用深度优先 DFS 和广度优先 BFS 从 a 出发求生成树。</div><p><b>原图边：</b>{a,b},{b,c},{a,d},{b,e},{c,f},{d,e},{e,f}（共 7 条；生成树取其中 5 条）。下面两图红色即对应的树边。</p><p style="text-align:center;margin:4px 0;font-weight:bold;color:#1C7293">▼ DFS 生成树（尽量往深走，走不通再回溯）</p><div style="text-align:center;margin:10px 0"><svg viewBox="0 0 580 340" style="width:100%;max-width:440px;font-family:'SF Mono',Consolas,monospace" xmlns="http://www.w3.org/2000/svg"><line x1="110" y1="80" x2="110" y2="260" stroke="#9fb3c2" stroke-width="2"/><line x1="290" y1="80" x2="290" y2="260" stroke="#9fb3c2" stroke-width="2"/><line x1="110" y1="80" x2="290" y2="80" stroke="#B85042" stroke-width="4"/><line x1="290" y1="80" x2="470" y2="80" stroke="#B85042" stroke-width="4"/><line x1="470" y1="80" x2="470" y2="260" stroke="#B85042" stroke-width="4"/><line x1="110" y1="260" x2="290" y2="260" stroke="#B85042" stroke-width="4"/><line x1="290" y1="260" x2="470" y2="260" stroke="#B85042" stroke-width="4"/><circle cx="110" cy="80" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="110" y="86" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">a</text><circle cx="290" cy="80" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="290" y="86" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">b</text><circle cx="470" cy="80" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="470" y="86" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">c</text><circle cx="110" cy="260" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="110" y="266" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">d</text><circle cx="290" cy="260" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="290" y="266" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">e</text><circle cx="470" cy="260" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="470" y="266" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">f</text></svg></div><p class="sol"><b>DFS 过程：</b>a→b（b 的未访问邻居取最小 c）→c→f（f 的未访问邻居 e）→e（e 的未访问邻居 d）→d（无未访问邻居，回溯结束）。</p><pre class="formula">访问顺序: a, b, c, f, e, d
+树边:     {a,b} {b,c} {c,f} {f,e} {e,d}   (呈一条链)</pre><p style="text-align:center;margin:14px 0 4px;font-weight:bold;color:#1C7293">▼ BFS 生成树（一层一层向外扩）</p><div style="text-align:center;margin:10px 0"><svg viewBox="0 0 580 340" style="width:100%;max-width:440px;font-family:'SF Mono',Consolas,monospace" xmlns="http://www.w3.org/2000/svg"><line x1="110" y1="260" x2="290" y2="260" stroke="#9fb3c2" stroke-width="2"/><line x1="290" y1="260" x2="470" y2="260" stroke="#9fb3c2" stroke-width="2"/><line x1="110" y1="80" x2="290" y2="80" stroke="#B85042" stroke-width="4"/><line x1="290" y1="80" x2="470" y2="80" stroke="#B85042" stroke-width="4"/><line x1="110" y1="80" x2="110" y2="260" stroke="#B85042" stroke-width="4"/><line x1="290" y1="80" x2="290" y2="260" stroke="#B85042" stroke-width="4"/><line x1="470" y1="80" x2="470" y2="260" stroke="#B85042" stroke-width="4"/><circle cx="110" cy="80" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="110" y="86" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">a</text><circle cx="290" cy="80" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="290" y="86" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">b</text><circle cx="470" cy="80" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="470" y="86" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">c</text><circle cx="110" cy="260" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="110" y="266" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">d</text><circle cx="290" cy="260" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="290" y="266" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">e</text><circle cx="470" cy="260" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="470" y="266" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">f</text></svg></div><p class="sol"><b>BFS 过程：</b>第0层 a；第1层 a 的邻居 b,d；第2层 b 的新邻居 c,e（d 的邻居 e 已被 b 抢先）；第3层 c 的新邻居 f。每次"首次发现"一个顶点就把那条边加入树。</p><pre class="formula">访问顺序: a, b, d, c, e, f
+树边:     {a,b} {a,d} {b,c} {b,e} {c,f}</pre><div class="note"><b>注　</b>同一张图、同一起点，DFS 与 BFS 的生成树通常<b>不同</b>：DFS 树"瘦高"（接近一条链），BFS 树"矮胖"（按距离分层）。两者都用 O(e) 时间。</div>
+<h2 id="s52">11.5　最小生成树 MST</h2>
+<div class="def"><span class="tag">定义</span> 最小生成树
+<div class="defbody">连通加权图中边权和最小的生成树。应用：网络租线总费用最低。</div>
+</div>
+<table><thead><tr>
+<th>算法</th>
+<th>策略</th>
+</tr></thead><tbody>
+<tr>
+<td>Prim</td>
+<td>从一点出发，每次加连接"树/非树"的最小权边</td>
+</tr>
+<tr>
+<td>Kruskal</td>
+<td>边权从小到大加边，跳过会成环的边（并查集判环）</td>
+</tr>
+</tbody></table>
+<h3>例题（带图）：Prim 与 Kruskal 求最小生成树</h3><div class="ex"><span class="tag tag-e">例题</span> 求下面加权图的最小生成树（MST），红色为最终选中的树边。</div><div style="text-align:center;margin:10px 0"><svg viewBox="0 0 580 340" style="width:100%;max-width:460px;font-family:'SF Mono',Consolas,monospace" xmlns="http://www.w3.org/2000/svg"><line x1="290" y1="80" x2="470" y2="80" stroke="#9fb3c2" stroke-width="2"/><line x1="110" y1="260" x2="290" y2="260" stroke="#9fb3c2" stroke-width="2"/><line x1="110" y1="80" x2="290" y2="80" stroke="#B85042" stroke-width="4"/><line x1="110" y1="80" x2="110" y2="260" stroke="#B85042" stroke-width="4"/><line x1="290" y1="80" x2="290" y2="260" stroke="#B85042" stroke-width="4"/><line x1="470" y1="80" x2="470" y2="260" stroke="#B85042" stroke-width="4"/><line x1="290" y1="260" x2="470" y2="260" stroke="#B85042" stroke-width="4"/><g><rect x="192" y="69" width="16" height="22" rx="3" fill="#fff"/><text x="200" y="85" font-size="15" font-weight="bold" text-anchor="middle" fill="#B85042">4</text></g><g><rect x="372" y="69" width="16" height="22" rx="3" fill="#fff"/><text x="380" y="85" font-size="15" font-weight="bold" text-anchor="middle" fill="#5b6b78">8</text></g><g><rect x="102" y="159" width="16" height="22" rx="3" fill="#fff"/><text x="110" y="175" font-size="15" font-weight="bold" text-anchor="middle" fill="#B85042">1</text></g><g><rect x="282" y="159" width="16" height="22" rx="3" fill="#fff"/><text x="290" y="175" font-size="15" font-weight="bold" text-anchor="middle" fill="#B85042">2</text></g><g><rect x="462" y="159" width="16" height="22" rx="3" fill="#fff"/><text x="470" y="175" font-size="15" font-weight="bold" text-anchor="middle" fill="#B85042">3</text></g><g><rect x="192" y="249" width="16" height="22" rx="3" fill="#fff"/><text x="200" y="265" font-size="15" font-weight="bold" text-anchor="middle" fill="#5b6b78">5</text></g><g><rect x="372" y="249" width="16" height="22" rx="3" fill="#fff"/><text x="380" y="265" font-size="15" font-weight="bold" text-anchor="middle" fill="#B85042">6</text></g><circle cx="110" cy="80" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="110" y="86" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">a</text><circle cx="290" cy="80" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="290" y="86" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">b</text><circle cx="470" cy="80" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="470" y="86" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">c</text><circle cx="110" cy="260" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="110" y="266" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">d</text><circle cx="290" cy="260" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="290" y="266" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">e</text><circle cx="470" cy="260" r="22" fill="#eaf3f8" stroke="#10618C" stroke-width="2"/><text x="470" y="266" font-size="18" font-weight="bold" text-anchor="middle" fill="#10618C">f</text></svg></div><p><b>边权：</b>a–d=1, b–e=2, c–f=3, a–b=4, d–e=5, e–f=6, b–c=8。</p><p><b>① Kruskal（按边权从小到大加边，成环则跳过，用并查集判环）：</b></p><table><thead><tr><th>顺序</th><th>边(权)</th><th>是否成环</th><th>操作</th></tr></thead><tbody><tr><td>1</td><td>a–d (1)</td><td>否</td><td>选 ✓</td></tr><tr><td>2</td><td>b–e (2)</td><td>否</td><td>选 ✓</td></tr><tr><td>3</td><td>c–f (3)</td><td>否</td><td>选 ✓</td></tr><tr><td>4</td><td>a–b (4)</td><td>否</td><td>选 ✓（合并 {a,d} 与 {b,e}）</td></tr><tr><td>5</td><td>d–e (5)</td><td><b>是</b></td><td>跳过 ✗（d、e 已连通）</td></tr><tr><td>6</td><td>e–f (6)</td><td>否</td><td>选 ✓（接入 {c,f}）</td></tr><tr><td>7</td><td>b–c (8)</td><td>是</td><td>已够 5 条边，停止</td></tr></tbody></table><p><b>② Prim（从 a 出发，每次加连接"树/非树"的最小权边）：</b></p><pre class="formula">{a}        → 选 a–d(1) → {a,d}
+{a,d}      → 选 a–b(4) → {a,d,b}      (跨边 a-b=4, d-e=5, 取 4)
+{a,d,b}    → 选 b–e(2) → {a,d,b,e}    (跨边 b-e=2 最小)
+{a,d,b,e}  → 选 e–f(6) → {a,d,b,e,f}  (跨边 e-f=6, b-c=8, 取 6)
+{a,d,b,e,f}→ 选 c–f(3) → 全部连通，结束</pre><p class="sol"><b>结论：</b>两种算法得到<b>相同</b>的 MST，树边 = {a–d, b–e, c–f, a–b, e–f}，总权 = 1+2+3+4+6 = <b>16</b>。（被舍弃的是较重的 d–e=5 与 b–c=8。）</p><div class="note"><b>注　</b>Prim 适合稠密图（O(n²) 或堆 O(e log n)），Kruskal 适合稀疏图（排序主导 O(e log e)）。若所有边权互不相同，MST 唯一。</div>
+<h1 id="c12">附：重点与易错点速查</h1>
+<ol>
+<li><b>大整数模幂（4.2）</b>：二进制反复平方+随时取模；牢记 3<sup>644</sup> mod 645 = 36 的算法。</li>
+<li><b>欧几里得/Bézout/逆元/CRT（4.3–4.4）</b>：回代求线性组合、求逆元、孙子定理与回代法、费马小定理求大幂模。</li>
+<li><b>归纳（5）</b>：弱/强归纳、良序性、铺砖与幂集例、斐波那契下界（强归纳）。</li>
+<li><b>计数（6.5）</b>：n<sup>r</sup>、n!/(n<sub>1</sub>!…n<sub>k</sub>!)、P(n,r)/r、C(n−1+r,r)、放球入盒四情形、Stirling 数。</li>
+<li><b>递推（8.2）</b>：特征根法、重根项形式、Binet 公式、非齐次特解（看 s 是否特征根及重数）。</li>
+<li><b>分治（8.3）</b>：主定理三种情形；二分 O(log n)、归并 O(n log n)、快速乘 O(n<sup>1.585</sup>)。</li>
+<li><b>生成函数/容斥/错排（8.4–8.6）</b>：常用生成函数表、容斥公式、满射数、错排 D<sub>n</sub>=n!Σ(−1)<sup>k</sup>/k!。</li>
+<li><b>关系（9）</b>：性质计数、Warshall O(n³)、等价↔划分（Bell 数）、偏序 lub/glb 与极大极小区分、格、拓扑排序。</li>
+<li><b>图（10）</b>：握手定理、欧拉/哈密顿条件、Dirac/Ore、欧拉公式 r=e−v+2、四色定理、Dijkstra。</li>
+<li><b>树（11）</b>：正则 m 元树 n/i/l 关系、h≥⌈log<sub>m</sub> l⌉、Huffman、三种遍历↔前/中/后缀、MST。</li>
+</ol>
+<h1 id="gloss">附：中英术语对照表 (Glossary)</h1>
+<p>考试为英文，下面按章汇总全部关键概念的中英对照，方便对照记忆与答题用词。</p>
+<h3>第 1 章　逻辑与证明 Logic & Proofs</h3>
+<table><thead><tr><th>中文（符号）</th><th>English term</th></tr></thead><tbody><tr><td>命题</td><td>proposition</td></tr><tr><td>否定 ¬</td><td>negation</td></tr><tr><td>合取 ∧</td><td>conjunction</td></tr><tr><td>析取 ∨</td><td>disjunction</td></tr><tr><td>异或 ⊕</td><td>exclusive or (XOR)</td></tr><tr><td>蕴含 →</td><td>implication / conditional</td></tr><tr><td>双条件 ↔</td><td>biconditional</td></tr><tr><td>逆命题</td><td>converse</td></tr><tr><td>否命题</td><td>inverse</td></tr><tr><td>逆否命题</td><td>contrapositive</td></tr><tr><td>重言式 / 永真式</td><td>tautology</td></tr><tr><td>矛盾式</td><td>contradiction</td></tr><tr><td>可满足的</td><td>satisfiable</td></tr><tr><td>逻辑等价 ≡</td><td>logically equivalent</td></tr><tr><td>谓词</td><td>predicate</td></tr><tr><td>命题函数</td><td>propositional function</td></tr><tr><td>全称量词 ∀</td><td>universal quantifier</td></tr><tr><td>存在量词 ∃</td><td>existential quantifier</td></tr><tr><td>论域</td><td>domain / universe of discourse</td></tr><tr><td>约束变量 / 自由变量</td><td>bound / free variable</td></tr><tr><td>反例</td><td>counterexample</td></tr><tr><td>合取范式</td><td>conjunctive normal form (CNF)</td></tr><tr><td>析取范式</td><td>disjunctive normal form (DNF)</td></tr><tr><td>前束范式</td><td>prenex normal form</td></tr><tr><td>最小项</td><td>minterm</td></tr><tr><td>推理规则</td><td>rules of inference</td></tr><tr><td>假言推理</td><td>modus ponens</td></tr><tr><td>拒取式</td><td>modus tollens</td></tr><tr><td>假言三段论</td><td>hypothetical syllogism</td></tr><tr><td>析取三段论</td><td>disjunctive syllogism</td></tr><tr><td>有效论证</td><td>valid argument</td></tr><tr><td>直接证明</td><td>direct proof</td></tr><tr><td>逆否证明</td><td>proof by contraposition</td></tr><tr><td>反证法</td><td>proof by contradiction</td></tr></tbody></table>
+<h3>第 2 章　集合、函数、序列 Sets, Functions, Sequences</h3>
+<table><thead><tr><th>中文（符号）</th><th>English term</th></tr></thead><tbody><tr><td>集合</td><td>set</td></tr><tr><td>元素</td><td>element / member</td></tr><tr><td>子集 ⊆</td><td>subset</td></tr><tr><td>真子集 ⊂</td><td>proper subset</td></tr><tr><td>空集 ∅</td><td>empty set</td></tr><tr><td>幂集</td><td>power set</td></tr><tr><td>基数</td><td>cardinality</td></tr><tr><td>并 ∪</td><td>union</td></tr><tr><td>交 ∩</td><td>intersection</td></tr><tr><td>差</td><td>difference</td></tr><tr><td>补</td><td>complement</td></tr><tr><td>对称差</td><td>symmetric difference</td></tr><tr><td>笛卡尔积</td><td>Cartesian product</td></tr><tr><td>不相交</td><td>disjoint</td></tr><tr><td>函数</td><td>function</td></tr><tr><td>定义域</td><td>domain</td></tr><tr><td>陪域</td><td>codomain</td></tr><tr><td>像</td><td>image</td></tr><tr><td>原像</td><td>preimage</td></tr><tr><td>值域</td><td>range</td></tr><tr><td>单射 / 一对一</td><td>injection / one-to-one</td></tr><tr><td>满射 / 映上</td><td>surjection / onto</td></tr><tr><td>双射 / 一一对应</td><td>bijection / one-to-one correspondence</td></tr><tr><td>反函数</td><td>inverse function</td></tr><tr><td>复合</td><td>composition</td></tr><tr><td>向下取整 / 向上取整</td><td>floor / ceiling</td></tr><tr><td>序列</td><td>sequence</td></tr><tr><td>等差数列</td><td>arithmetic progression</td></tr><tr><td>等比数列</td><td>geometric progression</td></tr><tr><td>求和</td><td>summation</td></tr><tr><td>可数集</td><td>countable set</td></tr><tr><td>不可数集</td><td>uncountable set</td></tr><tr><td>阿列夫零 ℵ₀</td><td>aleph-null</td></tr><tr><td>等势</td><td>equal cardinality</td></tr><tr><td>对角线论证</td><td>diagonalization argument</td></tr></tbody></table>
+<h3>第 3 章　算法 Algorithms</h3>
+<table><thead><tr><th>中文（符号）</th><th>English term</th></tr></thead><tbody><tr><td>算法</td><td>algorithm</td></tr><tr><td>贪心算法</td><td>greedy algorithm</td></tr><tr><td>线性查找</td><td>linear search</td></tr><tr><td>二分查找 / 折半查找</td><td>binary search</td></tr><tr><td>冒泡排序</td><td>bubble sort</td></tr><tr><td>插入排序</td><td>insertion sort</td></tr><tr><td>时间复杂度</td><td>time complexity</td></tr><tr><td>大 O</td><td>big-O</td></tr><tr><td>大 Ω</td><td>big-Omega</td></tr><tr><td>大 Θ</td><td>big-Theta</td></tr><tr><td>可处理的</td><td>tractable</td></tr><tr><td>不可处理的</td><td>intractable</td></tr><tr><td>NP 完全</td><td>NP-complete</td></tr><tr><td>可满足性问题</td><td>satisfiability (SAT)</td></tr></tbody></table>
+<h3>第 4 章　数论与密码学 Number Theory & Cryptography</h3>
+<table><thead><tr><th>中文（符号）</th><th>English term</th></tr></thead><tbody><tr><td>整除 a|b</td><td>a divides b</td></tr><tr><td>因子</td><td>factor / divisor</td></tr><tr><td>倍数</td><td>multiple</td></tr><tr><td>带余除法</td><td>division algorithm</td></tr><tr><td>商</td><td>quotient</td></tr><tr><td>余数</td><td>remainder</td></tr><tr><td>模</td><td>modulo</td></tr><tr><td>同余</td><td>congruent (mod m)</td></tr><tr><td>素数</td><td>prime</td></tr><tr><td>合数</td><td>composite</td></tr><tr><td>算术基本定理</td><td>fundamental theorem of arithmetic</td></tr><tr><td>最大公约数</td><td>greatest common divisor (gcd)</td></tr><tr><td>最小公倍数</td><td>least common multiple (lcm)</td></tr><tr><td>互素</td><td>relatively prime / coprime</td></tr><tr><td>欧几里得算法</td><td>Euclidean algorithm</td></tr><tr><td>贝祖定理</td><td>Bézout’s theorem</td></tr><tr><td>逆元</td><td>(modular) inverse</td></tr><tr><td>线性同余方程</td><td>linear congruence</td></tr><tr><td>中国剩余定理</td><td>Chinese Remainder Theorem (CRT)</td></tr><tr><td>费马小定理</td><td>Fermat’s little theorem</td></tr><tr><td>伪素数</td><td>pseudoprime</td></tr><tr><td>原根</td><td>primitive root</td></tr><tr><td>离散对数</td><td>discrete logarithm</td></tr><tr><td>二进制模幂</td><td>modular exponentiation</td></tr><tr><td>密码学</td><td>cryptography</td></tr></tbody></table>
+<h3>第 5 章　归纳与递归 Induction & Recursion</h3>
+<table><thead><tr><th>中文（符号）</th><th>English term</th></tr></thead><tbody><tr><td>数学归纳法</td><td>mathematical induction</td></tr><tr><td>基础步</td><td>basis step</td></tr><tr><td>归纳步</td><td>inductive step</td></tr><tr><td>归纳假设</td><td>inductive hypothesis</td></tr><tr><td>强归纳</td><td>strong induction</td></tr><tr><td>良序性</td><td>well-ordering property</td></tr><tr><td>递归定义</td><td>recursive definition</td></tr><tr><td>递归</td><td>recursion</td></tr><tr><td>结构归纳</td><td>structural induction</td></tr><tr><td>斐波那契数</td><td>Fibonacci numbers</td></tr></tbody></table>
+<h3>第 6 章　计数 Counting</h3>
+<table><thead><tr><th>中文（符号）</th><th>English term</th></tr></thead><tbody><tr><td>乘法法则</td><td>product rule</td></tr><tr><td>加法法则</td><td>sum rule</td></tr><tr><td>鸽巢原理</td><td>pigeonhole principle</td></tr><tr><td>排列</td><td>permutation</td></tr><tr><td>组合</td><td>combination</td></tr><tr><td>二项式系数</td><td>binomial coefficient</td></tr><tr><td>二项式定理</td><td>binomial theorem</td></tr><tr><td>帕斯卡恒等式</td><td>Pascal’s identity</td></tr><tr><td>范德蒙德恒等式</td><td>Vandermonde’s identity</td></tr><tr><td>圆排列</td><td>circular permutation</td></tr><tr><td>可重复排列</td><td>permutation with repetition</td></tr><tr><td>可重复组合</td><td>combination with repetition</td></tr><tr><td>不可区分对象</td><td>indistinguishable objects</td></tr><tr><td>第二类斯特林数</td><td>Stirling numbers of the second kind</td></tr></tbody></table>
+<h3>第 8 章　高级计数 Advanced Counting</h3>
+<table><thead><tr><th>中文（符号）</th><th>English term</th></tr></thead><tbody><tr><td>递推关系</td><td>recurrence relation</td></tr><tr><td>线性齐次</td><td>linear homogeneous</td></tr><tr><td>特征方程</td><td>characteristic equation</td></tr><tr><td>特征根</td><td>characteristic root</td></tr><tr><td>非齐次</td><td>nonhomogeneous</td></tr><tr><td>特解</td><td>particular solution</td></tr><tr><td>分治</td><td>divide-and-conquer</td></tr><tr><td>主定理</td><td>master theorem</td></tr><tr><td>生成函数</td><td>generating function</td></tr><tr><td>容斥原理</td><td>inclusion–exclusion principle</td></tr><tr><td>错排</td><td>derangement</td></tr><tr><td>满射函数</td><td>onto function</td></tr></tbody></table>
+<h3>第 9 章　关系 Relations</h3>
+<table><thead><tr><th>中文（符号）</th><th>English term</th></tr></thead><tbody><tr><td>关系</td><td>relation</td></tr><tr><td>自反</td><td>reflexive</td></tr><tr><td>对称</td><td>symmetric</td></tr><tr><td>反对称</td><td>antisymmetric</td></tr><tr><td>传递</td><td>transitive</td></tr><tr><td>关系矩阵</td><td>zero-one matrix</td></tr><tr><td>有向图</td><td>directed graph (digraph)</td></tr><tr><td>复合关系</td><td>composite relation</td></tr><tr><td>闭包</td><td>closure</td></tr><tr><td>自反闭包</td><td>reflexive closure</td></tr><tr><td>对称闭包</td><td>symmetric closure</td></tr><tr><td>传递闭包</td><td>transitive closure</td></tr><tr><td>Warshall 算法</td><td>Warshall’s algorithm</td></tr><tr><td>等价关系</td><td>equivalence relation</td></tr><tr><td>等价类</td><td>equivalence class</td></tr><tr><td>代表元</td><td>representative</td></tr><tr><td>划分</td><td>partition</td></tr><tr><td>偏序</td><td>partial order</td></tr><tr><td>偏序集</td><td>poset (partially ordered set)</td></tr><tr><td>全序 / 链</td><td>total order / chain</td></tr><tr><td>良序集</td><td>well-ordered set</td></tr><tr><td>哈塞图</td><td>Hasse diagram</td></tr><tr><td>极大元</td><td>maximal element</td></tr><tr><td>极小元</td><td>minimal element</td></tr><tr><td>最大元</td><td>greatest element</td></tr><tr><td>最小元</td><td>least element</td></tr><tr><td>上界 / 下界</td><td>upper bound / lower bound</td></tr><tr><td>最小上界 / 上确界</td><td>least upper bound (lub) / supremum</td></tr><tr><td>最大下界 / 下确界</td><td>greatest lower bound (glb) / infimum</td></tr><tr><td>格</td><td>lattice</td></tr><tr><td>拓扑排序</td><td>topological sorting</td></tr></tbody></table>
+<h3>第 10 章　图 Graphs</h3>
+<table><thead><tr><th>中文（符号）</th><th>English term</th></tr></thead><tbody><tr><td>图</td><td>graph</td></tr><tr><td>顶点</td><td>vertex</td></tr><tr><td>边</td><td>edge</td></tr><tr><td>度</td><td>degree</td></tr><tr><td>握手定理</td><td>handshaking theorem</td></tr><tr><td>简单图</td><td>simple graph</td></tr><tr><td>多重图</td><td>multigraph</td></tr><tr><td>完全图</td><td>complete graph</td></tr><tr><td>圈</td><td>cycle</td></tr><tr><td>轮</td><td>wheel</td></tr><tr><td>二部图</td><td>bipartite graph</td></tr><tr><td>邻接矩阵</td><td>adjacency matrix</td></tr><tr><td>关联矩阵</td><td>incidence matrix</td></tr><tr><td>同构</td><td>isomorphism</td></tr><tr><td>通路</td><td>path</td></tr><tr><td>回路</td><td>circuit</td></tr><tr><td>连通的</td><td>connected</td></tr><tr><td>连通分支</td><td>connected component</td></tr><tr><td>割点 / 关节点</td><td>cut vertex / articulation point</td></tr><tr><td>割边 / 桥</td><td>cut edge / bridge</td></tr><tr><td>强连通</td><td>strongly connected</td></tr><tr><td>弱连通</td><td>weakly connected</td></tr><tr><td>欧拉回路</td><td>Euler circuit</td></tr><tr><td>欧拉通路</td><td>Euler path</td></tr><tr><td>哈密顿回路</td><td>Hamilton circuit</td></tr><tr><td>哈密顿通路</td><td>Hamilton path</td></tr><tr><td>最短路</td><td>shortest path</td></tr><tr><td>Dijkstra 算法</td><td>Dijkstra’s algorithm</td></tr><tr><td>加权图</td><td>weighted graph</td></tr><tr><td>平面图</td><td>planar graph</td></tr><tr><td>区域 / 面</td><td>region / face</td></tr><tr><td>欧拉公式</td><td>Euler’s formula</td></tr><tr><td>图着色</td><td>graph coloring</td></tr><tr><td>色数</td><td>chromatic number</td></tr><tr><td>四色定理</td><td>four color theorem</td></tr></tbody></table>
+<h3>第 11 章　树 Trees</h3>
+<table><thead><tr><th>中文（符号）</th><th>English term</th></tr></thead><tbody><tr><td>树</td><td>tree</td></tr><tr><td>有根树</td><td>rooted tree</td></tr><tr><td>根</td><td>root</td></tr><tr><td>父节点 / 子节点</td><td>parent / child</td></tr><tr><td>叶子</td><td>leaf</td></tr><tr><td>内部顶点</td><td>internal vertex</td></tr><tr><td>m 元树</td><td>m-ary tree</td></tr><tr><td>二叉树</td><td>binary tree</td></tr><tr><td>正则 m 元树</td><td>full m-ary tree</td></tr><tr><td>层</td><td>level</td></tr><tr><td>高度</td><td>height</td></tr><tr><td>平衡的</td><td>balanced</td></tr><tr><td>前缀码</td><td>prefix code</td></tr><tr><td>哈夫曼编码</td><td>Huffman coding</td></tr><tr><td>遍历</td><td>traversal</td></tr><tr><td>前序</td><td>preorder</td></tr><tr><td>中序</td><td>inorder</td></tr><tr><td>后序</td><td>postorder</td></tr><tr><td>中缀 / 前缀 / 后缀</td><td>infix / prefix / postfix</td></tr><tr><td>生成树</td><td>spanning tree</td></tr><tr><td>深度优先搜索</td><td>depth-first search (DFS)</td></tr><tr><td>广度优先搜索</td><td>breadth-first search (BFS)</td></tr><tr><td>最小生成树</td><td>minimum spanning tree (MST)</td></tr><tr><td>Prim 算法</td><td>Prim’s algorithm</td></tr><tr><td>Kruskal 算法</td><td>Kruskal’s algorithm</td></tr></tbody></table>
+<div class="end">—— 复习顺利，逢考必过 ——</div>
+</main>
+<script>
+(function(){
+ var heads=[].slice.call(document.querySelectorAll('h1[id],h2[id]'));
+ var links={};[].slice.call(document.querySelectorAll('.sidebar nav a')).forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+ function spy(){
+   var cur=heads[0];
+   for(var i=0;i<heads.length;i++){ if(heads[i].getBoundingClientRect().top<=130) cur=heads[i]; else break; }
+   var act=document.querySelectorAll('.sidebar nav a.active');
+   for(var j=0;j<act.length;j++) act[j].classList.remove('active');
+   var a=cur&&links[cur.id]; if(a){a.classList.add('active'); a.scrollIntoView({block:'nearest'});}
+ }
+ document.addEventListener('scroll',function(){window.requestAnimationFrame(spy);},{passive:true});
+ window.addEventListener('load',spy); spy();
+})();
+</script>
+</body></html>
